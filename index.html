@@ -19,6 +19,7 @@
 <!-- /pwa -->
 
 
+
 <style>
 /* layout idea: drawing-office sheet. Pale paper, ink-blue line work, orange loads, teal shear, crimson moment. */
 :root{
@@ -172,7 +173,7 @@ footer{border-top:1px solid var(--line);padding:16px 20px 28px;color:var(--muted
   <nav><a href="#home" data-n="home">Course</a><a href="#lab" data-n="lab">Beam calculator</a><a href="#terms" data-n="terms">Glossary</a><a href="#final" data-n="final">Final test</a></nav>
 </header>
 <main id="app"></main>
-<footer>Teaching examples use round numbers and simplified checks. Real design follows the project code and its safety factors.<span class="madein"><br>Made in chat: Structural design learning platform</span></footer>
+<footer>Teaching examples use round numbers and simplified checks. Real design follows the project code and its safety factors.<br>© 2026 Mohan Radhakrishnan. All rights reserved. Photos: their authors, licences shown under each photo.<span class="madein"><br>Made in chat: Structural design learning platform</span></footer>
 
 <script>
 "use strict";
@@ -1430,6 +1431,7 @@ new MutationObserver(redraw).observe(document.documentElement,{attributes:true,a
 window.addEventListener('pagehide',hush);
 route();
 </script>
+
 
 
 <!-- sw --><script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){addEventListener('load',()=>{try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}})}</script><!-- /sw -->

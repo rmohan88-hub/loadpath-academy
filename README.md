@@ -15,3 +15,6 @@ Teaching examples use round numbers and simplified checks. Real design follows t
 ## Credits
 - Photos: Wikimedia Commons; the author and licence of each photo are shown under it in the app.
 - Fonts: Barlow Condensed, IBM Plex Sans, IBM Plex Mono, under the SIL Open Font License 1.1 (see `fonts/`).
+
+## Copyright
+© 2026 Mohan Radhakrishnan. All rights reserved. The course is free to use for your own learning; copying, republishing or selling any part of it needs written permission. See [LICENSE](LICENSE). Photos and fonts keep their own licences (listed above).
