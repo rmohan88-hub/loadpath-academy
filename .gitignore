@@ -1,0 +1,6 @@
+# kept on the PC only: build scripts, downloader, spare photos
+_build/
+get_photos.py
+photos/terms/alt/
+photos/.rearranged
+__pycache__/
