@@ -35,6 +35,17 @@
  ],
  "shortcuts": [
   {
+   "name": "Concepts",
+   "url": "./#concepts",
+   "icons": [
+    {
+     "src": "icons/icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
    "name": "Beam calculator",
    "url": "./#lab",
    "icons": [
