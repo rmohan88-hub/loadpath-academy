@@ -25,6 +25,7 @@
 
 
 
+
 <style>
 /* layout idea: drawing-office sheet. Pale paper, ink-blue line work, orange loads, teal shear, crimson moment. */
 :root{
@@ -446,7 +447,7 @@ const LESSONS=[
  ]},
 
 {t:'Stress, strain and steel strength',goal:'Understand what stress and strain mean and what the numbers in a steel grade tell you.',
- fx:['σ = F / A   (N/mm² = MPa)','ε = ΔL / L','σ = E × ε','E steel ≈ 210 000 N/mm² (IS 800: 200 000)','S355: fy = 355, fu ≈ 490 N/mm²'],
+ fx:['σ = F / A   (N/mm² = MPa)','ε = ΔL / L','σ = E × ε','E steel ≈ 210 000 N/mm² (IS 800: 200 000)','S355: fy = 355, fu ≈ 490 N/mm² (UK tables: 470)'],
  sc:[
  {t:'Stress is force over area',cap:'Stress tells you how hard the material itself is working. It is the force divided by the area that carries it. Pull a 20 mm bar with 100 kN, and the stress is about 318 newtons per square millimetre.',
   draw(g,p){const a=seg(p,0,.3),e=7*a;g.rect(300-e,200,360+2*e,44,C.steel,C.ink);g.circ(880,222,30,C.steel,C.ink);g.text('20 mm bar',880,274,{s:16});g.text('A = 314 mm²',880,298,{s:15,m:1,c:C.muted});
@@ -474,7 +475,7 @@ const LESSONS=[
    g.al(seg(p,.72,.82),()=>{g.line(170,165,620,165,C.muted,1.2,[5,5]);g.text('490',146,165,{m:1,s:16,b:1});g.circ(620,165,6,C.panel,C.accent,3);g.text('ultimate  fu',640,144,{a:'left',s:16,b:1});});
    g.al(seg(p,.84,.94),()=>g.text('necking',700,240,{a:'left',s:15,c:C.muted}));
    g.al(seg(p,.95,1),()=>{g.line(752,192,768,208,C.bad,3);g.line(752,208,768,192,C.bad,3);g.text('fracture',786,226,{s:16,c:C.bad,b:1});});}},
- {t:'What the grade means',cap:'The number in a steel grade is its yield strength. S275 yields at 275, S355 at 355. Design keeps the stress below yield. And because steel stretches a long way before it breaks, it gives a visible warning. That is called ductility.',
+ {t:'What the grade means',cap:'The number in a steel grade is its yield strength. S275 yields at 275, S355 at 355. Under everyday working loads the stress stays below yield. And because steel stretches a long way before it breaks, it gives a visible warning. That is called ductility.',
   draw(g,p){[['S235',235],['S275',275],['S355',355],['S460',460]].forEach((r,i)=>{const y=104+i*50,a=seg(p,i*.1,i*.1+.22);g.text(r[0],200,y+13,{a:'right',b:1,s:22,d:1});g.rect(220,y,r[1]*1.1*a,26,i===2?C.accent:C.steel,C.ink,1.5);if(a>.95)g.text('fy = '+r[1]+' N/mm²',232+r[1]*1.1,y+13,{a:'left',m:1,s:17});});
    g.al(seg(p,.5,.6),()=>g.text('The number is the yield strength in N/mm².',480,326,{s:19,b:1}));
    const t=seg(p,.62,.9),L=130*(1+.38*t),snap=t>.3;g.al(seg(p,.58,.66),()=>{
@@ -546,11 +547,11 @@ const LESSONS=[
  ]},
 
 {t:'Bending and shear stress',goal:'Turn a bending moment and a shear force into stresses and compare them with the steel strength.',
- fx:['σ = M × y / I = M / Z','Z needed = M / fy','Mel = Z × fy   Mpl = S × fy','τ ≈ V / (d × tw)','Shear yield = fy / √3 ≈ 0.58 fy'],
+ fx:['σ = M × y / I = M / Z','Z needed = M / fy','Mel = Z × fy   Mpl = S × fy','τ ≈ V / (d × tw)   (d = overall depth)','Shear yield = fy / √3 ≈ 0.58 fy'],
  sc:[
  {t:'Stress across the depth',cap:'Under a bending moment, the slice of beam is squeezed at the top and stretched at the bottom. Stress varies in a straight line through the depth. It is zero at the neutral axis and greatest at the top and bottom edges. At the edge, the stress is simply the moment divided by Z.',
   draw(g,p){const a=seg(p,.1,.5),k=24*a;g.al(.35,()=>g.rect(170,170,300,220,null,C.muted,1));g.poly([[170+k,170],[470-k,170],[470+k,390],[170-k,390]],C.steel,C.ink);g.line(150,280,490,280,C.accent,1.5,[6,5]);g.text('slice of the beam',320,148,{s:16,c:C.muted});
-   g.al(a,()=>{carc(g,470,280,150,-.5,.5,C.moment);carc(g,170,280,150,Math.PI+.5,Math.PI-.5,C.moment);g.text('M',136,150,{b:1,s:20,c:C.moment});g.text('M',504,150,{b:1,s:20,c:C.moment});});
+   g.al(a,()=>{carc(g,470,280,150,.5,-.5,C.moment);carc(g,170,280,150,Math.PI-.5,Math.PI+.5,C.moment);g.text('M',136,150,{b:1,s:20,c:C.moment});g.text('M',504,150,{b:1,s:20,c:C.moment});});
    g.line(700,160,700,400,C.ink,2);g.al(a,()=>{g.al(.25,()=>{g.poly([[700,170],[700+120*a,170],[700,280]],C.shear);g.poly([[700,280],[700-120*a,390],[700,390]],C.moment);});
     g.path([[700+120*a,170],[700,280],[700-120*a,390]],C.ink,2);
     [0,1,2].forEach(i=>{const w=120*a*(1-i/3.2);g.arrow(700+w,176+i*30,704,176+i*30,C.shear,2);g.arrow(700-w,384-i*30,696,384-i*30,C.moment,2);});});
@@ -697,7 +698,7 @@ const LESSONS=[
  {t:'Worked example',cap:'Check our UB 203 by 133 by 25 with a 100 millimetre bearing. Inside the span, the web can take about 358 kN. At the beam end, about 280. Our reaction is only 30, so there is plenty in hand. Heavy loads on light beams are where this check bites.',
   draw(g,p){lines(g,seg(p,0,.7),['UB 203×133×25:   tw = 5.7,  T = 7.8,  r = 7.6 mm','k = T + r = 15.4 mm,    stiff bearing b1 = 100 mm','inside span:  (100 + 5 × 15.4) × 5.7 × 355 = 358 kN','beam end:     (100 + 2.5 × 15.4) × 5.7 × 355 = 280 kN','our reaction is 30 kN:  plenty in hand'],90,108,42,{s:18,b:[0,0,1,1,0]});
    [['web capacity inside the span',358,C.steel],['web capacity at the beam end',280,C.accent],['our reaction',30,C.good]].forEach((r,i)=>{const y=326+i*34,a=seg(p,.4+i*.12,.56+i*.12);g.text(r[0],330,y+10,{a:'right',s:15});g.rect(344,y,r[1]*1.2*a,20,r[2],C.ink,1.5);if(a>.9)g.text(r[1]+' kN',354+r[1]*1.2,y+10,{a:'left',m:1,b:1,s:15});});
-   g.al(seg(p,.84,1),()=>{g.text('Same idea in every code:  IS 800 cl. 8.7.4  ·  EN 1993-1-5 §6  ·  AISC J10  ·  BS 5950 cl. 4.5',480,460,{s:15,c:C.muted});g.text('Each also has its own crippling or buckling check for slender webs.',480,486,{s:15,c:C.muted});});}},
+   g.al(seg(p,.84,1),()=>{g.text('Same idea in every code:  IS 800 cl. 8.7.4  ·  EN 1993-1-5 §6  ·  AISC J10',480,460,{s:15,c:C.muted});g.text('Each also has its own crippling or buckling check for slender webs.',480,486,{s:15,c:C.muted});});}},
  {t:'The fix',cap:'If the web is not enough, the usual fix is a pair of bearing stiffeners: plates welded to both sides of the web, directly under the load. You can also lengthen the bearing plate, or choose a section with a thicker web.',
   draw(g,p){const a=seg(p,.32,.6),w=seg(p,.03,.22)*(1-a);elev(g,110,640,190,170);g.pin(140,360);g.roller(610,360);g.rect(335,160,80,30,C.steel,C.ink);g.arrow(375,84,375,156);
    if(w>.02)[-18,0,18].forEach(dx=>{const pts=[];for(let i=0;i<=30;i++){const s=i/30;pts.push([375+dx+13*w*Math.sin(3*Math.PI*s)*Math.sin(Math.PI*s),204+142*s]);}g.path(pts,C.bad,2.5);});
@@ -781,13 +782,13 @@ const LESSONS=[
     if(i===1)[1,2].forEach(k=>g.line(120+440*k/3,y-42,120+440*k/3,y+42,C.accent,7));
     const pts=[];for(let k=0;k<=60;k++){const t=k/60;pts.push([120+440*t,y-r[2]*a*Math.sin(r[1]*Math.PI*t)]);}g.path(pts,C.steel,8);
     g.al(a,()=>{g.text(r[3],600,y-12,{a:'left',b:1,s:17});g.text(r[4],600,y+14,{a:'left',m:1,s:15,c:i===2?C.good:C.muted});});});}},
- {t:'How much capacity is lost',cap:'Take the UB 254 by 146 by 31 from lesson ten. With its flange held, it carries its full 139 kNm. Leave 3 metres unrestrained and that falls to about 101. At 6 metres it is about 52, only just above the 45 we need. Buckling has taken more than half.',
+ {t:'How much capacity is lost',cap:'Take the UB 254 by 146 by 31 from lesson ten. With its flange held, it carries its full 140 kNm. Leave 3 metres unrestrained and that falls to about 101. At 6 metres it is about 52, only just above the 45 we need. Buckling has taken more than half.',
   draw(g,p){const X=L=>150+L*90,Y=m=>450-m*2;g.arrow(150,450,150,118,C.ink,2);g.arrow(150,450,884,450,C.ink,2);
    g.text('moment capacity (kNm)',160,104,{a:'left',s:15,c:C.muted});g.text('unrestrained length (m)',510,500,{s:15,c:C.muted});g.text('UB 254×146×31, S355',884,104,{a:'right',s:15,m:1,c:C.muted});
    [2,4,6,8].forEach(L=>{g.line(X(L),450,X(L),457,C.ink,1.5);g.text(String(L),X(L),472,{m:1,s:14});});[50,100].forEach(m=>{g.line(143,Y(m),150,Y(m),C.ink,1.5);g.text(String(m),124,Y(m),{m:1,s:14});});
    const pts=[[X(0),Y(139.5)]];for(let L=.1;L<=8.001;L+=.1)pts.push([X(L),Y(mbLTB(L))]);
    g.path(pts.slice(0,Math.max(2,Math.ceil(pts.length*seg(p,0,.6)))),C.accent,4);
-   g.al(seg(p,.05,.2),()=>g.text('flange held: full 139 kNm',170,150,{a:'left',s:16,b:1}));
+   g.al(seg(p,.05,.2),()=>g.text('flange held: full 140 kNm',170,150,{a:'left',s:16,b:1}));
    g.al(seg(p,.3,.42),()=>{g.circ(X(3),Y(mbLTB(3)),6,C.panel,C.accent,3);g.text('about '+Math.round(mbLTB(3))+' kNm at 3 m',X(3)+14,Y(mbLTB(3))-14,{a:'left',s:16,b:1});});
    g.al(seg(p,.55,.67),()=>{g.circ(X(6),Y(mbLTB(6)),6,C.panel,C.accent,3);g.text('about '+Math.round(mbLTB(6))+' kNm at 6 m',X(6)+10,Y(mbLTB(6))-20,{a:'left',s:16,b:1});});
    g.al(seg(p,.72,.9),()=>{g.line(150,Y(45),870,Y(45),C.load,2,[8,6]);g.text('our beam needs 45 kNm',170,Y(45)+17,{a:'left',s:15,c:C.load,b:1});});}},
@@ -818,11 +819,11 @@ const LESSONS=[
 {st:2,t:'Tension members',goal:'Design a tie: check yielding of the full section and fracture at the bolt holes.',
  fx:['Yield of gross area: A × fy','Net area = gross − holes','Fracture of net area: 0.9 × Anet × fu / 1.25','Lower of the two governs','M20 bolt → 22 mm hole','A tie cannot buckle'],
  sc:[
- {t:'The simplest member',cap:'A member in pure tension is the simplest of all. It cannot buckle, so every square millimetre works. Its capacity is just area times yield strength. A 150 by 10 flat bar in S355 can carry 532 kN before it yields.',
+ {t:'The simplest member',cap:'A member in pure tension is the simplest of all. It cannot buckle, so every square millimetre works. Its capacity is just area times yield strength. A 150 by 10 flat bar in S355 can carry 532.5 kN before it yields.',
   draw(g,p){const a=seg(p,0,.18),e=12*seg(p,.1,.4);g.text('flat bar 150 × 10, S355',480,146,{s:15,c:C.muted});g.rect(280-e,170,400+2*e,60,C.steel,C.ink);
    g.al(.5*seg(p,.3,.45),()=>g.rect(280-e,170,400+2*e,60,C.good));g.al(seg(p,.34,.48),()=>g.text('every mm² is working',480,200,{b:1,s:17}));
    g.al(a,()=>{g.arrow(280-e,200,180-e,200);g.arrow(680+e,200,780+e,200);g.text('N',160-e,200,{b:1,c:C.load,s:22});g.text('N',800+e,200,{b:1,c:C.load,s:22});});
-   lines(g,seg(p,.25,1),['tension capacity = A × fy','A = 150 × 10 = 1500 mm²','1500 × 355 = 532 kN','no buckling: the whole area works'],300,310,46,{s:20,b:[1,0,1,0]});}},
+   lines(g,seg(p,.25,1),['tension capacity = A × fy','A = 150 × 10 = 1500 mm²','1500 × 355 = 532.5 kN','no buckling: the whole area works'],300,310,46,{s:20,b:[1,0,1,0]});}},
  {t:'Holes weaken it',cap:'But ties are usually bolted, and bolt holes remove steel. At a line of holes, only the net area is left. With two 22 millimetre holes across the bar, the net area is 1060 square millimetres. There, the bar can tear at about 374 kN.',
   draw(g,p){const s=seg(p,.82,.96),gp=16*s;g.rect(240,140,240,150,C.steel,C.ink);g.rect(480+gp,140,240,150,C.steel,C.ink);
    if(gp>.5)g.path([[480,140],[486,160],[478,180],[485,215],[478,250],[486,270],[480,290]],C.bad,2.5);
@@ -831,7 +832,7 @@ const LESSONS=[
    g.al(seg(p,.15,.35),()=>{if(s<=0)g.line(480,124,480,306,C.bad,2.5,[7,5]);g.text(s>0?'it tears through the holes':'critical section',480,108,{s:15,c:C.bad,b:1});});
    lines(g,seg(p,.3,.85),['M20 bolts  →  22 mm holes','net area = (150 − 2 × 22) × 10 = 1060 mm²','fracture on the net area:  0.9 × 1060 × 490 / 1.25 = 374 kN'],150,360,46,{s:18,b:[0,1,1]});}},
  {t:'Two checks, the lower wins',cap:'So a bolted tie needs two checks. Yielding of the full section, using the yield strength. And fracture of the net section at the holes, using the ultimate strength with a larger safety factor. Here fracture is lower, so the tie is good for 374 kN.',
-  draw(g,p){[['yield of the gross area',532,C.steel],['fracture of the net area',374,C.accent]].forEach((r,i)=>{const y=160+i*100,a=seg(p,i*.3,i*.3+.3);g.text(r[0],150,y-18,{a:'left',s:18});g.rect(150,y,r[1]*.95*a,30,r[2],C.ink,1.5);if(a>.9)g.text(r[1]+' kN',162+r[1]*.95,y+15,{a:'left',m:1,b:1,s:19});});
+  draw(g,p){[['yield of the gross area',532.5,C.steel],['fracture of the net area',374,C.accent]].forEach((r,i)=>{const y=160+i*100,a=seg(p,i*.3,i*.3+.3);g.text(r[0],150,y-18,{a:'left',s:18});g.rect(150,y,r[1]*.95*a,30,r[2],C.ink,1.5);if(a>.9)g.text(r[1]+' kN',162+r[1]*.95,y+15,{a:'left',m:1,b:1,s:19});});
    g.al(seg(p,.65,.8),()=>g.text('design tension capacity = the lower one = 374 kN',480,390,{b:1,s:21}));
    g.al(seg(p,.82,1),()=>g.text('Staggered holes: add s² / 4g to the net width for each zig-zag step.',480,440,{s:16,c:C.muted}));}},
  {t:'Angles and slender ties',cap:'Two practical points. An angle bolted through one leg is loaded off-centre, so the outstanding leg does less work, and codes reduce its net area. And although a tie cannot buckle, keep it stiff enough to handle and not to rattle in the wind.',
@@ -876,8 +877,8 @@ const LESSONS=[
    g.text('plan view',690,112,{s:13,c:C.muted});g.rect(560-e,128,250,90,C.steel,C.ink);g.circ(700-e,173,13,C.panel,C.ink,1.5);g.circ(700,173,13,C.panel,C.ink,1.5);g.rect(700-e,161,e,24,C.panel);
    if(e>1){g.line(700-e,160,700,160,C.ink,1.5);g.line(700-e,186,700,186,C.ink,1.5);g.al(b,()=>g.path([[716,160],[722,173],[716,186]],C.bad,3));}g.circ(700,173,10,C.ink);
    g.al(Math.min(1,b*4),()=>g.arrow(560-e,173,506-e,173));
-   g.text('2  The plate crushes at the hole',690,252,{b:1,s:19});g.text('bearing, 10 mm S355 plate ≈ 100 kN',690,280,{m:1,s:15});
-   [['bolt shear',94,C.accent],['plate bearing',100,C.steel]].forEach((r,i)=>{const y=336+i*46,t=seg(p,.62+i*.1,.8+i*.1);g.text(r[0],250,y+13,{a:'right',s:17});g.rect(270,y,r[1]*4*t,26,r[2],C.ink,1.5);if(t>.9)g.text(r[1]+' kN',282+r[1]*4,y+13,{a:'left',m:1,b:1,s:17});});
+   g.text('2  The plate crushes at the hole',690,252,{b:1,s:19});g.text('bearing, 10 mm S355 plate, 40 mm end distance ≈ 119 kN',690,280,{m:1,s:15});
+   [['bolt shear',94,C.accent],['plate bearing',119,C.steel]].forEach((r,i)=>{const y=336+i*46,t=seg(p,.62+i*.1,.8+i*.1);g.text(r[0],250,y+13,{a:'right',s:17});g.rect(270,y,r[1]*4*t,26,r[2],C.ink,1.5);if(t>.9)g.text(r[1]+' kN',282+r[1]*4,y+13,{a:'left',m:1,b:1,s:17});});
    g.al(seg(p,.9,1),()=>g.text('the lower one governs:  94 kN per bolt',480,480,{b:1,s:20}));}},
  {t:'Sizing the group',cap:'In tension, the same bolt carries about 141 kN. To size a joint, divide the force by the capacity of one bolt. Our tie carries 374 kN, and each bolt takes 94 in shear, so we need four M20 bolts.',
   draw(g,p){lines(g,seg(p,0,.45),['bolt in tension = 0.9 × 800 × 245 / 1.25 = 141 kN','our tie carries 374 kN, bolts in single shear','bolts needed = 374 / 94 = 3.98   →   4 bolts'],110,116,46,{s:19,b:[0,0,1]});
@@ -1441,7 +1442,7 @@ function terms(){let cat=-1;
 /* ---------- concepts ---------- */
 /* Concept library: one short clip per structural idea. A clip is 1-2 scenes: either a lesson scene (scn(lesson,scene)) or a new one written here. */
 ST.c=ST.c||{};ST.cq=ST.cq||{};
-const CCATS=['Material','Cross-section','Forces in a member','Strength','Stiffness and stability','Loads and design rules'];
+const CCATS=['Material','Cross-section','Forces in a member','Strength','Stiffness and stability','Loads and design rules','Trusses, cables and arches'];
 const scn=(l,s)=>LESSONS[l-1].sc[s-1];
 const NEWSC={
  elastic:{t:'Elastic: it springs back',cap:'Elasticity means a material returns to its original shape when the load comes off. Pull a steel bar gently and it stretches a little. Let go, and it springs straight back, like a spring. Pull it past its yield point, and part of the stretch stays for good. That part is plastic, not elastic.',
@@ -1450,7 +1451,7 @@ const NEWSC={
    g.al(seg(p,.4,.48),()=>g.text('load off: back to its first length. Elastic.',200,224,{a:'left',s:17,b:1,c:C.good}));
    const u2=seg(p,.5,.66),d2=seg(p,.72,.84);g.al(seg(p,.46,.52),()=>row(346,95*u2-40*d2,u2>0&&d2<1,'a pull past the yield point'));
    g.al(seg(p,.84,.92),()=>{g.dim(560,615,394,'stays');g.text('load off: part of the stretch stays. Plastic.',200,442,{a:'left',s:17,b:1,c:C.bad});});
-   g.al(seg(p,.93,1),()=>g.text('Design keeps the steel in its elastic range.',480,500,{s:18}));}},
+   g.al(seg(p,.93,1),()=>g.text('Everyday working loads keep the steel elastic.',480,500,{s:18}));}},
  emod:{t:'Young’s modulus: stiffness of the material',cap:'Young’s modulus, E, tells you how stiff a material is. It is stress divided by strain in the elastic range. Put the same stress on three bars. Steel, with an E of 210 thousand, barely stretches. Aluminium stretches three times as much, and timber about twenty times. A higher E means less stretch.',
   draw(g,p){const a=seg(p,.1,.6);[['Steel','E = 210 000',8,C.steel,1],['Aluminium','E = 70 000',24,C.line,3],['Timber','E ≈ 10 000',168,'#c9a26b',21]].forEach((r,i)=>{const y=150+i*100,e=r[2]*a;g.fixed(260,y,70);g.rect(260,y-15,300+e,30,r[3],C.ink);g.line(560,y-30,560,y+30,C.muted,1.5,[5,5]);if(a>0)g.arrow(566+e,y,626+e,y,C.load,2.5);
     g.text(r[0],240,y-10,{a:'right',b:1,s:19});g.text(r[1],240,y+14,{a:'right',m:1,s:14,c:C.muted});
@@ -1517,7 +1518,7 @@ const NEWSC={
    g.al(b,()=>{[-1,1].forEach(s=>g.line(440+s*31*b,150,440+s*31*b,350,C.load,6));g.line(440,112,440+31*b,112,C.load,2);g.text('r = 31 mm',480,112,{a:'left',m:1,b:1,s:15,c:C.load});});
    lines(g,seg(p,.3,.95),['r = √(I / A)','strong: √(23.4×10⁶ / 3200) = 86','weak:   √(3.08×10⁶ / 3200) = 31','small r  →  buckles that way'],590,180,46,{s:17,b:[1,0,0,1]});
    g.al(seg(p,.9,1),()=>g.text('slenderness = effective length / r',480,470,{m:1,s:18,b:1}));}},
- torsion:{t:'Torsion: a twisting force',cap:'Torsion is twisting. It appears when a load does not pass through the centre of the beam, like a wall sitting on one edge of a flange. The torque is the load times its distance off-centre. Open shapes like an I-section twist easily. A closed box or tube is hundreds of times stiffer in torsion.',
+ torsion:{t:'Torsion: a twisting force',cap:'Torsion is twisting. It appears when a load does not pass through the shear centre of the beam. For an I-section or a box that is the middle of the section. Think of a wall sitting on one edge of a flange. The torque is the load times its distance off-centre. Open shapes like an I-section twist easily. A closed box or tube is hundreds of times stiffer in torsion.',
   draw(g,p){const a=seg(p,.14,.5),ctx=g.ctx,sec=(cx,box,th)=>{g.line(cx,140,cx,410,C.accent,1.2,[6,5]);ctx.save();ctx.translate(cx,275);ctx.rotate(th);if(box){g.rect(-70,-90,140,180,C.steel,C.ink);g.rect(-56,-76,112,152,C.panel,C.ink,1.5);}else g.isec(0,0,180,140,18,10);ctx.restore();
      const x=cx+52*Math.cos(th)+90*Math.sin(th),y=275+52*Math.sin(th)-90*Math.cos(th);g.arrow(x,y-80,x,y-5,C.load,3.5);g.text('P',x+18,y-62,{b:1,c:C.load,s:21});};
    sec(230,0,.34*a);sec(680,1,.012*a);
@@ -1538,14 +1539,166 @@ const NEWSC={
      g.al(seg(p,i*.35+.05,i*.35+.15),()=>g.text(r[4],cx,382,{m:1,s:15}));
      g.rect(cx-150,420,300,22,null,C.muted,1.2);g.rect(cx-150,420,300*r[5]/80*r[6],22,i?C.good:C.load);if(r[6]>.95)g.text('σ = 20 × 10⁶ / Z = '+r[5]+' N/mm²',cx,464,{m:1,b:1,s:16,c:i?C.good:C.load});});
    g.al(seg(p,.02,.1),()=>g.text('same bar, same moment: M = 20 kNm',465,100,{s:17,b:1}));
-   g.al(seg(p,.82,1),()=>g.text('Z doubles  →  stress halves',480,510,{s:19,b:1}));}}
+   g.al(seg(p,.82,1),()=>g.text('Z doubles  →  stress halves',480,510,{s:19,b:1}));}},
+ trusswhat:{t:'What is a truss?',cap:'A truss is a frame built from straight members joined into triangles. Why triangles? Push on a square of four pinned bars and it folds flat. Add one diagonal, and it becomes two triangles. Now it cannot change shape. A truss is a row of such triangles. The long members along the top and bottom are the chords. The members between them are the diagonals and the posts. The points where they meet are the nodes.',
+  draw(g,p){const aA=1-seg(p,.46,.52),aB=seg(p,.5,.56),J=q=>g.circ(q[0],q[1],7,C.panel,C.ink);
+   g.al(aA,()=>{g.al(seg(p,0,.06),()=>g.text('Why triangles?',480,106,{b:1,s:22}));
+    const dx=90*seg(p,.08,.22),h=180,ty=400-Math.sqrt(h*h-dx*dx);g.ground(110,370,400);g.al(.35,()=>g.rect(150,220,180,180,null,C.muted,1.5));
+    g.line(150,400,150+dx,ty,C.steel,8);g.line(330,400,330+dx,ty,C.steel,8);g.line(150+dx,ty,330+dx,ty,C.steel,8);[[150,400],[330,400],[150+dx,ty],[330+dx,ty]].forEach(J);
+    g.arrow(40+dx,ty,138+dx,ty,C.accent,3.5);
+    g.al(seg(p,.2,.28),()=>g.text('four pinned bars: it folds',240,448,{s:18,b:1,c:C.bad}));
+    g.al(seg(p,.26,.32),()=>{g.ground(520,780,400);[[560,400,560,220],[740,400,740,220],[560,220,740,220]].forEach(m=>g.line(m[0],m[1],m[2],m[3],C.steel,8));
+     g.al(seg(p,.3,.36),()=>g.line(560,400,740,220,C.accent,8));[[560,400],[740,400],[560,220],[740,220]].forEach(J);g.arrow(450,220,548,220,C.accent,3.5);});
+    g.al(seg(p,.38,.44),()=>g.text('add one diagonal: it is rigid',650,448,{s:18,b:1,c:C.good}));});
+   g.al(aB,()=>{truss(g,180,230,150,150,4,false,false);g.pin(180,385);g.roller(780,385);
+    g.al(seg(p,.58,.64),()=>g.text('top chord',480,200,{s:18,b:1,c:C.shear}));
+    g.al(seg(p,.64,.7),()=>g.text('bottom chord',530,412,{s:18,b:1,c:C.moment}));
+    g.al(seg(p,.7,.76),()=>{g.arrow(140,322,262,318,C.muted,2);g.text('diagonal',134,322,{a:'right',s:17,b:1});});
+    g.al(seg(p,.76,.82),()=>{g.arrow(822,300,640,300,C.muted,2);g.text('post',828,300,{a:'left',s:17,b:1});});
+    g.al(seg(p,.82,.88),()=>{g.circ(330,380,14,null,C.accent,3);g.text('node',330,414,{s:17,b:1,c:C.accent});});
+    g.al(seg(p,.9,1),()=>g.text('A row of triangles: it cannot change shape.',480,474,{s:19,b:1}));});}},
+ trussflow:{t:'How a truss carries load',cap:'How does a truss carry a load? Put 60 kN on the middle node. Each support pushes up with 30. The load cannot go straight to the supports, so it zigzags there, down one diagonal and up the next. That is the shear. On the way, it squeezes the top chord and stretches the bottom chord. That is the bending. In an ideal truss every member is simply pushed or pulled along its length. None of them bends.',
+  draw(g,p){const B=[[180,330],[380,330],[580,330],[780,330]],T=[[280,180],[480,180],[680,180]],col=seg(p,.6,.68),
+    M=(a,b,f,c)=>{g.line(a[0],a[1],b[0],b[1],C.ink,5);if(col>0)g.al(col,()=>g.line(a[0],a[1],b[0],b[1],c,3+f/9));};
+   const fl=seg(p,.22,.56);if(fl>0&&col<1)g.al(.5*(1-col),()=>{[[T[1],B[1],T[0],B[0]],[T[1],B[2],T[2],B[3]]].forEach(r=>{const q=ppath(g,r,fl,C.accent,16);g.circ(q[0],q[1],9,C.accent);});});
+   M(B[0],T[0],36,C.shear);M(T[0],B[1],36,C.moment);M(B[1],T[1],36,C.shear);M(T[1],B[2],36,C.shear);M(B[2],T[2],36,C.moment);M(T[2],B[3],36,C.shear);
+   M(T[0],T[1],40,C.shear);M(T[1],T[2],40,C.shear);M(B[0],B[1],20,C.moment);M(B[1],B[2],60,C.moment);M(B[2],B[3],20,C.moment);
+   B.concat(T).forEach(q=>g.circ(q[0],q[1],6,C.panel,C.ink,1.5));g.pin(180,336);g.roller(780,336);
+   g.al(seg(p,.02,.1),()=>{g.arrow(480,100,480,171);g.text('60 kN',480,86,{m:1,b:1,s:18,c:C.load});});
+   g.al(seg(p,.1,.2),()=>{[[180,166],[780,794]].forEach(r=>{g.arrow(r[0],426,r[0],370,C.good);g.text('30 kN',r[1],444,{m:1,b:1,s:16,c:C.good});});});
+   g.al(seg(p,.3,.4)*(1-col),()=>g.text('the load zigzags to the supports',480,400,{s:18,b:1,c:C.accent}));
+   g.al(col,()=>{[[380,160,'40 C',C.shear],[580,160,'40 C',C.shear],[280,352,'20 T',C.moment],[480,352,'60 T',C.moment],[680,352,'20 T',C.moment]].forEach(r=>g.text(r[2],r[0],r[1],{m:1,b:1,s:16,c:r[3]}));});
+   g.al(seg(p,.68,.74),()=>{g.line(840,180,840,330,C.muted,1.2);g.line(834,180,846,180,C.muted,1.2);g.line(834,330,846,330,C.muted,1.2);g.text('3 m',868,255,{m:1,s:15,c:C.muted});g.dim(214,746,380,'12 m');});
+   g.al(seg(p,.72,.8),()=>g.text('diagonals: 36 kN each, pushed and pulled in turn',480,424,{s:17}));
+   g.al(seg(p,.78,.86),()=>{g.rect(318,447,30,9,C.shear);g.text('C = compression',356,452,{a:'left',s:15});g.rect(520,447,30,9,C.moment);g.text('T = tension',558,452,{a:'left',s:15});});
+   g.al(seg(p,.88,1),()=>g.text('middle of bottom chord = M / depth = 180 / 3 = 60 kN',480,498,{m:1,b:1,s:17}));}},
+ trussdepth:{t:'Why a truss is deep',cap:'Why are trusses so deep? The two chords work as a pair. One is squeezed and one is stretched, and the depth between them is their lever arm. Chord force is the bending moment divided by the depth. For a moment of 480 kNm, a truss 1 metre deep needs 480 kN in each chord. Make it 2 metres deep, and the force halves to 240. At 4 metres it is only 120. A deeper truss carries the same load with far less steel in the chords. As a rule of thumb, the depth is about one tenth to one fifteenth of the span.',
+  draw(g,p){const a=seg(p,.3,.72),dm=1+3*a,d=40*dm,F=480/dm,yb=380,yt=yb-d,len=18+52*F/480;
+   truss(g,140,yt,70,d,6,false,true);g.pin(140,385);g.roller(560,385);
+   g.line(104,yt,104,yb,C.muted,1.2);g.line(98,yt,110,yt,C.muted,1.2);g.line(98,yb,110,yb,C.muted,1.2);g.text('d',84,(yt+yb)/2,{m:1,b:1,s:18,c:C.muted});
+   g.al(seg(p,.06,.16),()=>{g.arrow(340-len,yt-16,342,yt-16,C.shear,3);g.arrow(360+len,yt-16,358,yt-16,C.shear,3);g.text('squeezed',350,yt-38,{s:15,b:1,c:C.shear});
+    g.arrow(342,400,340-len,400,C.moment,3);g.arrow(358,400,360+len,400,C.moment,3);g.text('stretched',350,422,{s:15,b:1,c:C.moment});});
+   g.al(seg(p,.14,.24),()=>{g.text('chord force = M / d',620,150,{a:'left',m:1,b:1,s:20});g.text('M = 480 kNm',620,190,{a:'left',m:1,s:17});});
+   g.al(seg(p,.2,.3),()=>{g.text('d = '+dm.toFixed(1)+' m',620,224,{a:'left',m:1,s:17});g.text('force = '+F.toFixed(0)+' kN',620,262,{a:'left',m:1,b:1,s:20,c:C.accent});g.rect(620,284,270,20,null,C.muted,1.2);g.rect(620,284,270*F/480,20,C.accent);});
+   lines(g,seg(p,.74,.9),['1 m deep:  480 kN','2 m deep:  240 kN','4 m deep:  120 kN'],620,342,32,{s:17});
+   g.al(seg(p,.9,1),()=>g.text('Rule of thumb: depth is about span / 10 to span / 15.',480,492,{s:18,b:1}));}},
+ trusstypes:{t:'Pratt, Howe and Warren',cap:'Trusses are named after the pattern of their diagonals. In a Pratt truss, the diagonals slope down towards the middle. Under gravity load they are in tension, and the shorter posts take the compression. That suits steel, because a member in tension cannot buckle. In a Howe truss, the diagonals slope the other way and are in compression. A Warren truss has no posts. Its diagonals simply alternate, one squeezed, the next stretched. The chords do the same job in all three.',
+  draw(g,p){const L=(a,b,c,w)=>g.line(a[0],a[1],b[0],b[1],c,w);
+   g.rect(590,88,26,8,C.shear);g.text('squeezed',624,92,{a:'left',s:14});g.rect(730,88,26,8,C.moment);g.text('stretched',764,92,{a:'left',s:14});
+   const row=(k,y,name,n1,n2)=>{const a0=k*.3,col=seg(p,a0+.1,a0+.16),W=(a,b,c)=>{L(a,b,C.ink,3);if(col>0&&c)g.al(col,()=>L(a,b,c,4.5));},T=[],B=[];
+    g.al(seg(p,a0,a0+.07),()=>{
+     if(k<2){for(let i=0;i<=6;i++){T.push([110+i*70,y]);B.push([110+i*70,y+70]);}
+      for(let i=0;i<=6;i++)W(T[i],B[i],i===0||i===6?C.shear:k?(i===3?0:C.moment):C.shear);
+      for(let i=0;i<6;i++){const lf=i<3;if(k)W(lf?B[i]:B[i+1],lf?T[i+1]:T[i],C.shear);else W(lf?T[i]:T[i+1],lf?B[i+1]:B[i],C.moment);}}
+     else{for(let i=0;i<=5;i++)B.push([110+i*84,y+70]);for(let i=0;i<5;i++)T.push([152+i*84,y]);
+      for(let i=0;i<5;i++){W(B[i],T[i],i<=2?C.shear:C.moment);W(T[i],B[i+1],i<=1?C.moment:C.shear);}}
+     for(let i=1;i<T.length;i++)L(T[i-1],T[i],C.ink,5);for(let i=1;i<B.length;i++)L(B[i-1],B[i],C.ink,5);
+     T.forEach(q=>g.arrow(q[0],y-27,q[0],y-6,C.load,1.8));T.concat(B).forEach(q=>g.circ(q[0],q[1],4,C.panel,C.ink,1.5));
+     g.pin(B[0][0],y+74);g.roller(B[B.length-1][0],y+74);g.text(name,590,y+12,{a:'left',d:1,b:1,s:26});});
+    g.al(seg(p,a0+.14,a0+.2),()=>{g.text(n1,590,y+44,{a:'left',s:16,b:1});g.text(n2,590,y+68,{a:'left',s:15,c:C.muted});});};
+   row(0,122,'Pratt','diagonals pulled, posts squeezed','the usual choice in steel');
+   row(1,264,'Howe','diagonals squeezed, posts pulled','common in timber');
+   row(2,406,'Warren','no posts: diagonals alternate','fewer members and joints');}},
+ zeroforce:{t:'Zero-force members',cap:'Some truss members carry no force at all under a given load. They are called zero-force members, and you can spot them without any calculation. Rule one. Where only two members meet at an angle, at a node with no load, both carry nothing. Rule two. Where three members meet at a node with no load, and two of them lie in one straight line, the third carries nothing. They are not useless. They hold the truss in shape, they brace the chords against buckling, and they go to work when the load moves.',
+  draw(g,p){const L=(a,b,c,w,d)=>g.line(a[0],a[1],b[0],b[1],c,w,d),Z=(a,b,z)=>{g.al(1-z,()=>L(a,b,C.steel,7));g.al(z,()=>L(a,b,C.muted,3,[8,7]));},N=q=>g.circ(q[0],q[1],6,C.panel,C.ink,1.5);
+   const z1=seg(p,.12,.2),z2=seg(p,.32,.4),zA=seg(p,.62,.7),zB=seg(p,.74,.82);
+   g.al(seg(p,.02,.08),()=>{g.text('Rule 1: two members, no load',250,96,{s:17,b:1});Z([200,224],[200,124],z1);Z([200,224],[330,224],z1);N([200,224]);});
+   g.al(z1,()=>{g.text('0',180,174,{m:1,b:1,s:18,c:C.accent});g.text('0',266,246,{m:1,b:1,s:18,c:C.accent});g.text('both carry nothing',330,170,{s:16,c:C.muted});});
+   g.al(seg(p,.24,.3),()=>{g.text('Rule 2: three members, two in a line',700,96,{s:17,b:1});L([580,224],[820,224],C.steel,7);Z([700,224],[700,124],z2);N([700,224]);});
+   g.al(z2,()=>{g.text('0',720,174,{m:1,b:1,s:18,c:C.accent});g.text('the third carries nothing',700,254,{s:16,c:C.muted});});
+   g.al(seg(p,.46,.54),()=>{const T=[],B=[];for(let i=0;i<=4;i++){T.push([240+120*i,312]);B.push([240+120*i,412]);}
+    Z(T[0],B[0],zA);Z(T[0],T[1],zA);Z(T[4],B[4],zA);Z(T[3],T[4],zA);Z(T[1],B[1],zB);Z(T[3],B[3],zB);
+    [[T[1],T[2]],[T[2],T[3]],[B[0],B[1]],[B[1],B[2]],[B[2],B[3]],[B[3],B[4]],[T[2],B[2]],[B[0],T[1]],[T[1],B[2]],[T[3],B[2]],[B[4],T[3]]].forEach(m=>L(m[0],m[1],C.steel,7));
+    T.concat(B).forEach(N);g.pin(240,418);g.roller(720,418);g.arrow(480,266,480,303);g.text('load',498,276,{a:'left',s:15,b:1,c:C.load});});
+   g.al(zA,()=>{g.text('rule 1',196,340,{a:'right',s:15,b:1,c:C.accent});g.text('rule 1',764,340,{a:'left',s:15,b:1,c:C.accent});});
+   g.al(zB,()=>{g.text('rule 2',360,444,{s:15,b:1,c:C.accent});g.text('rule 2',600,444,{s:15,b:1,c:C.accent});});
+   g.al(seg(p,.9,1),()=>g.text('Not useless: they brace the chords, and work when the load moves.',480,496,{s:17,b:1}));}},
+ cable:{t:'A cable only pulls',cap:'A cable is the simplest structural member. It can only pull. Push on it, and it just goes slack. It also has no stiffness in bending, so it cannot hold a shape of its own. Instead, it takes the shape of its load. Hang one weight on it and it forms a V. Hang two, and it makes three straight lines. Spread the load evenly along the span, and it hangs in a smooth curve, a parabola. Every bit of the steel is in pure tension. That makes a cable the most efficient way to carry load across a long span.',
+  draw(g,p){const a2=seg(p,.12,.24);
+   g.al(seg(p,.03,.1),()=>{g.line(170,122,390,122,C.moment,4);g.arrow(170,122,112,122,C.moment,3);g.arrow(390,122,448,122,C.moment,3);g.text('pull: it carries the force',280,156,{s:17,b:1,c:C.good});});
+   g.al(seg(p,.1,.16),()=>{const pts=[];for(let i=0;i<=48;i++){const t=i/48;pts.push([600+18*a2+(200-36*a2)*t,122+13*a2*Math.sin(6*Math.PI*t)]);}g.path(pts,C.muted,3.5);g.arrow(542,122,594+18*a2,122,C.load,3);g.arrow(858,122,806-18*a2,122,C.load,3);});
+   g.al(seg(p,.2,.26),()=>g.text('push: it goes slack',700,156,{s:17,b:1,c:C.bad}));
+   const W=(x,y)=>{g.line(x,y,x,y+16,C.ink,2);g.rect(x-12,y+16,24,24,C.load,C.ink,1.5);},A=x=>{g.line(x,215,x+220,215,C.muted,1,[5,5]);[x,x+220].forEach(q=>g.rect(q-7,208,14,14,C.steel,C.ink,1.5));};
+   g.al(seg(p,.3,.36),()=>{const s=110*seg(p,.34,.46),x=70;A(x);g.path([[x,215],[x+110,215+s],[x+220,215]],C.moment,4);W(x+110,215+s);});
+   g.al(seg(p,.4,.46),()=>g.text('one load: a V',180,404,{s:17,b:1}));
+   g.al(seg(p,.46,.52),()=>{const s=92*seg(p,.5,.62),x=370;A(x);g.path([[x,215],[x+73,215+s],[x+147,215+s],[x+220,215]],C.moment,4);W(x+73,215+s);W(x+147,215+s);});
+   g.al(seg(p,.56,.62),()=>g.text('two loads: three lines',480,404,{s:17,b:1}));
+   g.al(seg(p,.62,.68),()=>{const s=110*seg(p,.66,.78),x=670,pts=[];for(let i=0;i<=40;i++){const t=i/40;pts.push([x+220*t,215+4*s*t*(1-t)]);}A(x);g.path(pts,C.moment,4);for(let i=1;i<10;i++){const t=i/10,yy=215+4*s*t*(1-t);g.arrow(x+220*t,yy+8,x+220*t,yy+34,C.load,1.8);}});
+   g.al(seg(p,.74,.8),()=>g.text('even load: a parabola',780,404,{s:17,b:1}));
+   g.al(seg(p,.86,1),()=>g.text('A cable takes the shape of its load. All of it is in tension.',480,474,{s:19,b:1}));}},
+ cablesag:{t:'Sag and cable tension',cap:'How hard a cable pulls depends on its sag. The horizontal pull is w L squared over 8, divided by the sag. That is the same w L squared over 8 as the bending moment in a beam. Take 10 kN per metre over a 40 metre span. With 4 metres of sag, the pull is 500 kN. Halve the sag to 2 metres, and the pull doubles to 1000. A flat cable pulls enormously on its supports. A deep sag pulls gently, but needs taller towers. Designers often choose a sag of about one tenth of the span.',
+  draw(g,p){const dm=4-2*seg(p,.5,.66),d=16*dm,H=2000/dm,pts=[],len=40+H*.09;
+   for(let i=0;i<=48;i++){const t=i/48;pts.push([160+640*t,170+4*d*t*(1-t)]);}
+   g.fixed(160,170,96,-1);g.fixed(800,170,96,1);g.line(160,170,800,170,C.muted,1,[6,5]);g.path(pts,C.moment,4.5);
+   for(let i=1;i<12;i++){const t=i/12,yy=170+4*d*t*(1-t);g.arrow(160+640*t,yy+7,160+640*t,yy+30,C.load,1.8);}
+   g.text('w = 10 kN/m',480,286,{m:1,b:1,s:17,c:C.load});g.dim(160,800,310,'40 m');
+   g.al(seg(p,.06,.14),()=>{g.line(480,170,480,170+d,C.accent,2.5);g.text('sag '+dm.toFixed(1)+' m',480,150,{m:1,b:1,s:17,c:C.accent});});
+   g.al(seg(p,.14,.22),()=>{g.arrow(168,140,168+len,140,C.moment,3.5);g.arrow(792,140,792-len,140,C.moment,3.5);g.text('H = '+H.toFixed(0)+' kN',168,114,{a:'left',m:1,b:1,s:17,c:C.moment});g.text('H = '+H.toFixed(0)+' kN',792,114,{a:'right',m:1,b:1,s:17,c:C.moment});});
+   g.al(seg(p,.2,.3),()=>g.text('H = w L² / (8 × sag)',480,364,{m:1,b:1,s:20}));
+   g.al(seg(p,.3,.4),()=>g.text('10 × 40² / (8 × '+dm.toFixed(1)+') = '+H.toFixed(0)+' kN',480,400,{m:1,b:1,s:19,c:C.accent}));
+   g.al(seg(p,.7,.8),()=>g.text('sag 4 m: 500 kN        sag 2 m: 1000 kN',480,442,{m:1,s:17}));
+   g.al(seg(p,.86,1),()=>g.text('Flatter cable, bigger pull. Typical sag: about span / 10.',480,492,{s:19,b:1}));}},
+ stay:{t:'Cable supports: a stay holds up a beam',cap:'A cable can act as a support. Here a canopy beam is hinged at the wall, and its outer end would simply drop. Tie that end back to the wall with a sloping cable, called a stay, and the cable holds it up. But a cable can only pull along its own line. To lift 50 kN at 30 degrees, the cable must pull with 100 kN, twice the load. The flatter the cable, the harder it works. And its sideways pull has to go somewhere. It pushes the beam back into the wall, with 87 kN of compression.',
+  draw(g,p){const th=.2*(seg(p,.05,.14)-seg(p,.2,.3)),tx=160+400*Math.cos(th),ty=340+400*Math.sin(th),ctx=g.ctx,ca=seg(p,.24,.32);
+   g.fixed(160,245,330,-1);g.al(ca,()=>g.line(160,109,tx,ty,C.moment,4));
+   ctx.save();ctx.translate(160,340);ctx.rotate(th);g.rect(0,-7,400,14,C.steel,C.ink);ctx.restore();
+   g.circ(160,340,7,C.panel,C.ink);g.al(ca,()=>g.circ(160,109,6,C.panel,C.ink));
+   g.arrow(tx,ty+12,tx,ty+78);g.text('50 kN',tx,ty+94,{m:1,b:1,s:17,c:C.load});
+   g.al(seg(p,.08,.14)*(1-seg(p,.2,.26)),()=>g.text('no cable: the end drops',350,250,{s:17,b:1,c:C.bad}));
+   g.al(seg(p,.3,.38),()=>{g.text('stay cable',398,196,{s:17,b:1,c:C.moment});g.text('30°',470,320,{m:1,s:14,c:C.muted});});
+   g.al(seg(p,.44,.52),()=>{g.text('forces at the beam end',798,202,{s:15,c:C.muted});g.arrow(868,336,729,256,C.moment,3.5);g.text('pull 100 kN',810,236,{m:1,b:1,s:16,c:C.moment});g.text('30°',826,326,{m:1,s:13,c:C.muted});});
+   g.al(seg(p,.52,.6),()=>{g.arrow(729,336,729,256,C.good,2.5);g.text('50 kN lifts',720,300,{a:'right',m:1,b:1,s:15,c:C.good});});
+   g.al(seg(p,.56,.64),()=>{g.arrow(868,336,729,336,C.shear,2.5);g.text('87 kN sideways',798,358,{m:1,b:1,s:15,c:C.shear});});
+   g.al(seg(p,.6,.7),()=>g.text('T = load / sin 30° = 50 / 0.5 = 100 kN',480,472,{m:1,b:1,s:18}));
+   g.al(seg(p,.72,.82),()=>{g.arrow(430,340,250,340,C.shear,3.5);g.text('87 kN squeezes the beam',330,378,{s:16,b:1,c:C.shear});});
+   g.al(seg(p,.88,1),()=>g.text('The flatter the cable, the harder it pulls.',480,508,{s:18,b:1}));}},
+ bridges:{t:'Suspension and cable-stayed bridges',cap:'Big bridges use cables in two ways. In a suspension bridge, the deck hangs on vertical hangers from a main cable. The cable passes over the towers, and is tied down to heavy anchor blocks at each end. In a cable-stayed bridge, straight stays run directly from the tower to the deck. Each stay works like the canopy stay you just saw. In both, the cables pull, the towers are squeezed, and the load ends up in the ground.',
+  draw(g,p){const yc=x=>{let t;if(x<300){t=(x-90)/210;return 235-125*t+56*t*(1-t);}if(x<=660){t=(x-300)/360;return 110+380*t*(1-t);}t=(x-660)/210;return 110+125*t+56*t*(1-t);},pts=[],c1=seg(p,.38,.46),c2=seg(p,.72,.8),
+    tw=(x,y,c)=>{g.rect(x-6,y,12,160,C.steel,C.ink,1.5);g.al(c,()=>{g.rect(x-6,y,12,160,C.shear,C.ink,1.5);g.arrow(x+22,y+24,x+22,y+66,C.shear,2.5);});};
+   for(let x=90;x<=870;x+=10)pts.push([x,yc(x)]);
+   g.al(seg(p,.02,.1),()=>{g.text('Suspension',60,94,{a:'left',b:1,s:19});g.line(50,264,910,264,C.muted,1,[4,6]);g.rect(62,222,34,30,C.steel,C.ink,1.5);g.rect(864,222,34,30,C.steel,C.ink,1.5);tw(300,104,c1);tw(660,104,c1);
+    g.al(seg(p,.26,.36),()=>{for(let x=120;x<=840;x+=30)if(Math.abs(x-300)>5&&Math.abs(x-660)>5&&yc(x)<226)g.line(x,yc(x),x,229,C.moment,1.5);});
+    g.rect(90,229,780,10,C.steel,C.ink,1.5);ppath(g,pts,seg(p,.1,.26),C.moment,4);});
+   g.al(seg(p,.16,.24),()=>g.text('main cable',480,160,{s:16,b:1,c:C.moment}));
+   g.al(seg(p,.3,.38),()=>g.text('anchor block',62,278,{a:'left',s:14,c:C.muted}));
+   g.al(c1,()=>g.text('tower',728,128,{s:15,b:1,c:C.shear}));
+   g.al(seg(p,.5,.58),()=>{g.text('Cable-stayed',60,304,{a:'left',b:1,s:19});g.line(50,474,910,474,C.muted,1,[4,6]);
+    g.al(seg(p,.6,.7),()=>{[300,660].forEach(x=>[60,120,180].forEach(k=>{g.line(x,320,x-k,439,C.moment,2.5);g.line(x,320,x+k,439,C.moment,2.5);}));});
+    tw(300,314,c2);tw(660,314,c2);g.rect(90,439,780,10,C.steel,C.ink,1.5);});
+   g.al(seg(p,.64,.72),()=>g.text('stays',480,372,{s:16,b:1,c:C.moment}));
+   g.al(seg(p,.88,1),()=>g.text('Cables pull. Towers are squeezed. The load ends in the ground.',480,508,{s:17,b:1}));}},
+ xbrace:{t:'Tension-only bracing',cap:'Cables and thin rods are also used to brace buildings. The frame is given two slender diagonals that cross. When the wind blows from the left, one diagonal is stretched, and holds the frame. The other is squeezed, so it simply goes slack and does nothing. When the wind turns round, they swap jobs. That is why this bracing is always fitted as a crossing pair. Each rod is designed for tension only, so it can be very slender.',
+  draw(g,p){const k=seg(p,.1,.2)-2*seg(p,.5,.62),dx=14*k,BL=[330,420],BR=[630,420],TL=[330+dx,200],TR=[630+dx,200],s=Math.abs(k)<.3?0:Math.sign(k),
+    rod=(a,b,t)=>{if(t>0)g.line(a[0],a[1],b[0],b[1],C.moment,4.5);else if(t<0){const pts=[];for(let i=0;i<=24;i++){const u=i/24;pts.push([lerp(a[0],b[0],u),lerp(a[1],b[1],u)+13*Math.sin(Math.PI*u)]);}g.path(pts,C.muted,2.5,[7,6]);}else g.line(a[0],a[1],b[0],b[1],C.ink,2.5);};
+   g.ground(250,710,420);rod(BL,TR,s);rod(BR,TL,-s);
+   [[BL,TL],[BR,TR],[TL,TR]].forEach(m=>g.line(m[0][0],m[0][1],m[1][0],m[1][1],C.steel,9));[BL,BR,TL,TR].forEach(q=>g.circ(q[0],q[1],7,C.panel,C.ink));
+   if(k>.05){g.arrow(196+dx,200,318+dx,200,C.accent,3.5);g.text('wind',186,200,{a:'right',b:1,s:17,c:C.accent});}
+   if(k<-.05){g.arrow(764+dx,200,642+dx,200,C.accent,3.5);g.text('wind',774,200,{a:'left',b:1,s:17,c:C.accent});}
+   g.al(seg(p,.2,.28)*(1-seg(p,.46,.5)),()=>g.text('wind from the left',480,150,{b:1,s:19}));
+   g.al(seg(p,.62,.7),()=>g.text('wind from the right: the rods swap jobs',480,150,{b:1,s:19}));
+   g.al(seg(p,.24,.32),()=>{g.line(214,458,254,458,C.moment,4.5);g.text('stretched: holds the frame',264,458,{a:'left',s:16,b:1});g.line(560,458,600,458,C.muted,2.5,[7,6]);g.text('slack: does nothing',610,458,{a:'left',s:16,b:1,c:C.muted});});
+   g.al(seg(p,.86,1),()=>g.text('Always a crossing pair. Each rod works in tension only.',480,500,{s:19,b:1}));}},
+ arch:{t:'An arch: a cable upside down',cap:'Turn a hanging cable upside down, and you get an arch. The shape is the same, but every force is reversed. The cable was in pure tension. The arch is in pure compression. A cable pulls its supports inwards. An arch pushes them outwards. That push is called thrust. It is again w L squared over 8, divided by the rise. The supports must be strong enough to resist it. Or you can join the two ends with a tie, and make a tied arch. Then the thrust stays inside the structure.',
+  draw(g,p){const f=seg(p,.16,.4),s=110*(1-2*f),up=s<0,tie=seg(p,.7,.78),pts=[];
+   for(let i=0;i<=48;i++){const t=i/48;pts.push([220+520*t,260+4*s*t*(1-t)]);}
+   g.line(220,260,740,260,C.muted,1,[6,5]);
+   for(let i=1;i<10;i++){const t=i/10,yy=260+4*s*t*(1-t);g.arrow(220+520*t,yy-34,220+520*t,yy-8,C.load,1.8);}
+   g.path(pts,up?C.shear:C.moment,6);
+   if(up){g.pin(220,264);(tie>.5?g.roller:g.pin)(740,264);}else[220,740].forEach(x=>g.rect(x-8,252,16,16,C.steel,C.ink,1.5));
+   g.al(seg(p,.04,.1)*(1-seg(p,.14,.2)),()=>{g.arrow(140,246,204,246,C.moment,3);g.arrow(820,246,756,246,C.moment,3);g.text('pulled in',150,222,{s:15,b:1,c:C.moment});g.text('pulled in',810,222,{s:15,b:1,c:C.moment});});
+   g.al(seg(p,.44,.52)*(1-tie),()=>{g.arrow(204,246,140,246,C.shear,3);g.arrow(756,246,820,246,C.shear,3);g.text('thrust',150,222,{s:15,b:1,c:C.shear});g.text('thrust',810,222,{s:15,b:1,c:C.shear});});
+   g.al(tie,()=>{g.line(220,260,740,260,C.moment,4.5);g.text('tie: in tension',480,238,{s:16,b:1,c:C.moment});});
+   g.al(seg(p,.54,.62),()=>g.text('thrust H = w L² / (8 × rise)',480,332,{m:1,b:1,s:19}));
+   g.al(seg(p,.04,.12),()=>g.text('cable: pure tension, pulls its supports in',480,410,{s:17,b:1,c:C.moment}));
+   g.al(seg(p,.42,.5),()=>g.text('arch: pure compression, pushes its supports out',480,442,{s:17,b:1,c:C.shear}));
+   g.al(seg(p,.86,1),()=>g.text('Join the ends with a tie and the thrust stays inside: a tied arch.',480,494,{s:18,b:1}));}}
 };
 const CONCEPTS=[
  {k:'stress',t:'Stress',y:'σ',c:0,les:4,d:'How hard the material itself is working: the force divided by the area that carries it.',fx:['σ = F / A','unit: N/mm² (same as MPa)','100 kN on a 20 mm bar: 318 N/mm²'],sc:[scn(4,1)],q:{q:'A 50 kN pull acts on a bar with an area of 500 mm². What is the stress?',o:['100 N/mm²','10 N/mm²','25 000 N/mm²','0.01 N/mm²'],w:'50 000 N / 500 mm² = 100 N/mm².'}},
  {k:'strain',t:'Strain',y:'ε',c:0,les:4,d:'How much a material stretches or shortens, compared with its original length.',fx:['ε = ΔL / L','no units: it is a ratio','2 mm on a 2 m bar: ε = 0.001'],sc:[scn(4,2)],q:{q:'A 4 m bar stretches by 2 mm. What is the strain?',o:['0.0005','0.5','2','0.008'],w:'2 mm / 4000 mm = 0.0005. Strain has no units.'}},
  {k:'elasticity',t:'Elasticity',c:0,les:4,d:'The ability of a material to return to its original shape when the load is removed.',fx:['elastic: springs back fully','plastic: permanent change','steel is elastic up to its yield strength'],sc:[NEWSC.elastic,scn(4,5)],q:{q:'A steel bar is loaded below its yield strength, then unloaded. What happens?',o:['It returns to its original length','It stays slightly longer','It snaps','It becomes stiffer'],w:'Below yield, steel is elastic: all of the stretch is recovered.'}},
  {k:'youngs-modulus',t:'Young’s modulus',y:'E',c:0,les:4,d:'The stiffness of a material: how much stress it takes to produce a given strain.',fx:['E = σ / ε','steel: E ≈ 210 000 N/mm²','the same for every steel grade'],sc:[NEWSC.emod],q:{q:'Two bars of the same size carry the same load. One is steel, one is aluminium, with one third of the E. Which stretches more?',o:['Aluminium, about three times as much','Steel, about three times as much','Both the same','It depends on the yield strength'],w:'Stretch is inversely proportional to E: a third of the E gives three times the stretch.'}},
- {k:'yield-strength',t:'Yield and ultimate strength',y:'fy, fu',c:0,les:4,d:'Yield strength is the stress at which steel starts to stretch permanently. Ultimate strength is the highest stress it reaches before it breaks.',fx:['S355: fy = 355 N/mm²','S355: fu ≈ 490 N/mm²','the grade number is the yield strength'],sc:[scn(4,3),scn(4,4)],q:{q:'What does the 275 in S275 mean?',o:['Its yield strength in N/mm²','Its ultimate strength in N/mm²','Its elastic modulus','Its weight per metre'],w:'The grade number is the yield strength: S275 yields at 275 N/mm².'}},
+ {k:'yield-strength',t:'Yield and ultimate strength',y:'fy, fu',c:0,les:4,d:'Yield strength is the stress at which steel starts to stretch permanently. Ultimate strength is the highest stress it reaches before it breaks.',fx:['S355: fy = 355 N/mm²','S355: fu ≈ 490 N/mm² (UK tables: 470)','the grade number is the yield strength'],sc:[scn(4,3),scn(4,4)],q:{q:'What does the 275 in S275 mean?',o:['Its yield strength in N/mm²','Its ultimate strength in N/mm²','Its elastic modulus','Its weight per metre'],w:'The grade number is the yield strength: S275 yields at 275 N/mm².'}},
  {k:'ductility',t:'Ductility',c:0,les:4,d:'The ability to stretch a long way before breaking, which gives a visible warning.',fx:['ductile: steel, stretches about 20%','brittle: cast iron, glass','a ductile failure gives warning'],sc:[NEWSC.ductile],q:{q:'Why is ductility valued in structural steel?',o:['It deforms visibly before it fails','It makes steel lighter','It raises the yield strength','It stops rust'],w:'A ductile member bends and sags before breaking, so there is warning, and load can spread to other members.'}},
  {k:'poisson',t:'Poisson’s ratio',y:'ν',c:0,d:'When a bar is stretched it also gets thinner. Poisson’s ratio compares the sideways strain with the lengthwise strain.',fx:['ν = sideways strain / lengthwise strain','steel: ν ≈ 0.3','no units'],sc:[NEWSC.poisson],q:{q:'A steel bar is stretched by 1% of its length. Roughly how much thinner does it get?',o:['0.3%','1%','3%','It does not change'],w:'Sideways strain = 0.3 × lengthwise strain = 0.3%.'}},
  {k:'thermal-expansion',t:'Thermal expansion',y:'α',c:0,d:'Steel grows when heated and shrinks when cooled. If it is held, the movement turns into stress.',fx:['ΔL = α × L × ΔT','steel: α = 0.000012 per °C','10 m, 30 °C warmer: 3.6 mm'],sc:[NEWSC.thermal],q:{q:'A 20 m steel beam warms by 25 °C. How much longer does it get?',o:['6 mm','0.6 mm','60 mm','2.5 mm'],w:'0.000012 × 20 000 mm × 25 = 6 mm.'}},
@@ -1564,9 +1717,9 @@ const CONCEPTS=[
  {k:'tension-compression',t:'Tension and compression',y:'N',c:2,les:12,d:'Axial force acts along the member. Tension pulls it longer; compression pushes it shorter and can buckle it.',fx:['tension: the whole area works','compression: slender members buckle','unit: kN'],sc:[scn(12,1),scn(8,1)],q:{q:'Which member can buckle?',o:['One in compression','One in tension','Both','Neither'],w:'Buckling needs a pushing force. A tie in tension pulls itself straight.'}},
  {k:'shear-force',t:'Shear force',y:'V',c:2,les:2,d:'The force that tries to slide one part of a beam past the next. At any cut it is the sum of the vertical forces on one side.',fx:['V = sum of forces to one side of the cut','unit: kN','largest at the supports'],sc:[scn(2,1),scn(2,2)],q:{q:'A simply supported beam carries a UDL. Where is the shear force largest?',o:['At the supports','At midspan','At the quarter points','It is the same everywhere'],w:'Shear equals the reaction at the support and falls to zero at midspan.'}},
  {k:'bending-moment',t:'Bending moment',y:'M',c:2,les:3,d:'The turning effect that bends a beam: force multiplied by distance.',fx:['M = F × d','unit: kNm','UDL, simply supported: w L² / 8'],sc:[scn(3,1),scn(3,2)],q:{q:'A cantilever carries 10 kN at its tip, 3 m from the wall. What is the moment at the wall?',o:['30 kNm','13 kNm','3.3 kNm','300 kNm'],w:'10 kN × 3 m = 30 kNm.'}},
- {k:'torsion',t:'Torsion',y:'T',c:2,d:'A twisting force, caused by a load that does not pass through the centre of the member.',fx:['T = P × e','unit: kNm','closed sections resist it best'],sc:[NEWSC.torsion],q:{q:'Which section resists torsion best?',o:['A closed box or tube','An I-section','A channel','An angle'],w:'A closed shape is far stiffer in torsion than any open shape of similar weight.'}},
+ {k:'torsion',t:'Torsion',y:'T',c:2,d:'A twisting force, caused by a load that does not pass through the shear centre of the member (the middle of an I-section or a box; not so for a channel or an angle).',fx:['T = P × e','unit: kNm','closed sections resist it best'],sc:[NEWSC.torsion],q:{q:'Which section resists torsion best?',o:['A closed box or tube','An I-section','A channel','An angle'],w:'A closed shape is far stiffer in torsion than any open shape of similar weight.'}},
  {k:'moment-capacity',t:'Moment capacity',y:'Mc',c:3,les:6,d:'The largest bending moment a beam can carry: yield strength times section modulus.',fx:['elastic: Mel = fy × Z','plastic: Mpl = fy × S','UB 203×133×25, S355: 82 and 92 kNm'],sc:[NEWSC.mcap,scn(6,3)],q:{q:'A section has S = 400 × 10³ mm³ in S275 steel. What is its plastic moment capacity?',o:['110 kNm','11 kNm','275 kNm','145 kNm'],w:'275 × 400 × 10³ = 110 × 10⁶ Nmm = 110 kNm.'}},
- {k:'shear-capacity',t:'Shear capacity',c:3,les:6,d:'The largest shear force a beam can carry. In an I-beam nearly all of it goes through the web.',fx:['τ ≈ V / (d × tw)','shear yield = fy / √3','UB 203×133×25, S355: 237 kN'],sc:[scn(6,4)],q:{q:'At what stress does steel yield in shear?',o:['fy / √3, about 0.58 fy','fy','2 fy','fu'],w:'Shear yield is fy / √3: for S355 that is 205 N/mm².'}},
+ {k:'shear-capacity',t:'Shear capacity',c:3,les:6,d:'The largest shear force a beam can carry. In an I-beam nearly all of it goes through the web.',fx:['τ ≈ V / (d × tw)   (d = overall depth)','shear yield = fy / √3','UB 203×133×25, S355: about 237 kN (code shear area: 263)'],sc:[scn(6,4)],q:{q:'At what stress does steel yield in shear?',o:['fy / √3, about 0.58 fy','fy','2 fy','fu'],w:'Shear yield is fy / √3: for S355 that is 205 N/mm².'}},
  {k:'tension-capacity',t:'Tension capacity',c:3,les:12,d:'The pull a tie can carry: the lower of yielding of the full area and fracture at the bolt holes.',fx:['yield: A × fy','fracture: 0.9 × A net × fu / 1.25','the lower one governs'],sc:[scn(12,2),scn(12,3)],q:{q:'Why do bolt holes reduce the tension capacity?',o:['They remove steel, so the net area is smaller','They make the steel brittle','They lower the yield strength','They do not reduce it'],w:'Only the net area carries the pull at the line of holes.'}},
  {k:'buckling',t:'Buckling',c:3,les:8,d:'A slender member in compression bows sideways and fails long before the steel reaches yield.',fx:['Euler: Pcr = π² E I / L²','double the length: one quarter of the load','squash load = A × fy'],sc:[scn(8,1),scn(8,2)],q:{q:'A column is made twice as long. What happens to its Euler buckling load?',o:['It falls to one quarter','It halves','It doubles','It does not change'],w:'Pcr depends on 1 / L²: twice the length gives a quarter of the load.'}},
  {k:'web-bearing',t:'Web bearing and crippling',c:3,les:9,d:'A heavy point load or reaction can crush or fold the thin web locally.',fx:['the load spreads at 1 : 2.5 through the flange','capacity = spread length × tw × fy','fix: bearing stiffeners'],sc:[scn(9,1),scn(9,2)],q:{q:'What is the usual fix when a web cannot carry a point load?',o:['Add bearing stiffeners','Use a higher bolt grade','Paint the web','Remove the flange'],w:'Stiffeners welded to both sides of the web carry the load past it.'}},
@@ -1576,14 +1729,24 @@ const CONCEPTS=[
  {k:'stiffness',t:'Stiffness',y:'EI',c:4,les:7,d:'Resistance to deflection. For a beam it is E times I: the stiffness of the material times the stiffness of the shape.',fx:['bending stiffness = E × I','strong is not the same as stiff','a higher grade does not make a beam stiffer'],sc:[scn(5,1),scn(7,4)],q:{q:'You change a beam from S275 to S355, same section. What happens to its deflection?',o:['Nothing: E is the same','It falls by about a quarter','It rises','It halves'],w:'Deflection depends on E × I, and every steel grade has the same E.'}},
  {k:'deflection',t:'Deflection',y:'δ',c:4,les:7,d:'How far a member sags under load. It is limited so that finishes do not crack and floors do not bounce.',fx:['UDL: δ = 5 w L⁴ / 384 E I','typical limit: span / 360','use service (unfactored) loads'],sc:[scn(7,1),scn(7,2)],q:{q:'What is span / 360 for a 9 m beam?',o:['25 mm','36 mm','2.5 mm','40 mm'],w:'9000 / 360 = 25 mm.'}},
  {k:'slenderness',t:'Effective length and slenderness',y:'λ',c:4,les:8,d:'Effective length is the length that actually buckles, set by how the ends are held. Slenderness is that length divided by the radius of gyration.',fx:['λ = Le / r','pinned-pinned: Le = 1.0 L','fixed-free: Le = 2.0 L'],sc:[scn(8,3),scn(8,4)],q:{q:'A 3 m post is fixed at the base and free at the top. What is its effective length?',o:['6 m','3 m','1.5 m','2.1 m'],w:'Fixed-free: Le = 2.0 × L = 6 m.'}},
- {k:'ltb',t:'Lateral-torsional buckling',c:4,les:11,d:'A long beam whose compression flange is not held can buckle sideways and twist, well below its full moment capacity.',fx:['lateral = sideways, torsional = twisting','restrain the compression flange','UB 254×146×31: 139 kNm held, 52 at 6 m'],sc:[scn(11,1),scn(11,2)],q:{q:'What prevents lateral-torsional buckling?',o:['Holding the compression flange','A higher steel grade alone','Painting the beam','Longer bearings'],w:'A slab, decking or secondary beams hold the compression flange in line.'}},
+ {k:'ltb',t:'Lateral-torsional buckling',c:4,les:11,d:'A long beam whose compression flange is not held can buckle sideways and twist, well below its full moment capacity.',fx:['lateral = sideways, torsional = twisting','restrain the compression flange','UB 254×146×31: 140 kNm held, 52 at 6 m'],sc:[scn(11,1),scn(11,2)],q:{q:'What prevents lateral-torsional buckling?',o:['Holding the compression flange','A higher steel grade alone','Painting the beam','Longer bearings'],w:'A slab, decking or secondary beams hold the compression flange in line.'}},
  {k:'sway',t:'Sway and bracing',c:4,les:16,d:'A frame of pinned members folds sideways unless something stops it: bracing, rigid joints or a shear wall.',fx:['4 pins + 4 members = a mechanism','bracing makes a stiff triangle','needed in both directions'],sc:[scn(16,1),scn(16,2)],q:{q:'Why does a diagonal brace stop a frame from swaying?',o:['It makes a triangle, which cannot change shape','It adds weight','It makes the columns thicker','It removes the wind load'],w:'A triangle is the only pinned shape that is stable.'}},
  {k:'p-delta',t:'P-delta',c:4,les:16,d:'A second effect of sway: once a frame has moved sideways, its vertical load is off-centre and adds extra moment.',fx:['extra moment = P × Δ','grows with sway','checked for slender frames'],sc:[scn(16,4)],q:{q:'A column carries 500 kN and its top has moved 20 mm sideways. What extra moment results?',o:['10 kNm','25 kNm','1 kNm','100 kNm'],w:'500 kN × 0.02 m = 10 kNm.'}},
- {k:'truss-action',t:'Truss action',c:4,les:15,d:'A truss carries load with members in pure tension or compression, arranged in triangles.',fx:['top chord: compression','bottom chord: tension','chord force = M / depth'],sc:[scn(15,1),scn(15,3)],q:{q:'In a simply supported truss under downward load, the bottom chord is in…',o:['Tension','Compression','Bending only','No force'],w:'Like the bottom flange of a beam, the bottom chord is stretched.'}},
  {k:'loads',t:'Dead, imposed and wind load',y:'G, Q, W',c:5,les:17,d:'The main loads on a building: its permanent weight, the people and things that come and go, and the wind.',fx:['G: permanent (self-weight, finishes)','Q: imposed (people, furniture)','W: wind'],sc:[scn(17,1)],q:{q:'Which of these is an imposed load?',o:['People and furniture','The weight of the slab','The weight of the steel','Floor finishes'],w:'Imposed loads come and go. The others are permanent.'}},
  {k:'limit-states',t:'Limit states',c:5,les:17,d:'The two questions every design answers: will it stand up (ultimate), and will it work well in use (serviceability).',fx:['ULS: strength, buckling, stability','SLS: deflection, vibration','ULS uses factored loads, SLS real loads'],sc:[scn(17,2)],q:{q:'Deflection is checked at which limit state?',o:['Serviceability','Ultimate','Both, with factored loads','Neither'],w:'Deflection is about how the building behaves in use: serviceability, with unfactored loads.'}},
  {k:'load-factors',t:'Load factors and safety margin',y:'γ',c:5,les:17,d:'Loads are multiplied up and strengths divided down, so that there is a margin against the unexpected.',fx:['Eurocode: 1.35 G + 1.5 Q','IS 800: 1.5 (DL + LL)','G = 4, Q = 3: 9.9 kN/m'],sc:[scn(17,3)],q:{q:'With G = 10 kN/m and Q = 6 kN/m, what is the Eurocode design load?',o:['22.5 kN/m','16 kN/m','24 kN/m','19.5 kN/m'],w:'1.35 × 10 + 1.5 × 6 = 13.5 + 9 = 22.5 kN/m.'}},
- {k:'tributary-width',t:'Tributary width',c:5,les:17,d:'The width of floor that one beam supports. Floor load per square metre times this width gives the load per metre on the beam.',fx:['line load = area load × width','beams 2 m apart: width 2 m','2 kN/m² × 2 m = 4 kN/m'],sc:[scn(17,4)],q:{q:'Beams are 3 m apart under a floor load of 4 kN/m². What load does an inner beam carry?',o:['12 kN/m','7 kN/m','1.3 kN/m','4 kN/m'],w:'4 kN/m² × 3 m = 12 kN/m.'}}
+ {k:'tributary-width',t:'Tributary width',c:5,les:17,d:'The width of floor that one beam supports. Floor load per square metre times this width gives the load per metre on the beam.',fx:['line load = area load × width','beams 2 m apart: width 2 m','2 kN/m² × 2 m = 4 kN/m'],sc:[scn(17,4)],q:{q:'Beams are 3 m apart under a floor load of 4 kN/m². What load does an inner beam carry?',o:['12 kN/m','7 kN/m','1.3 kN/m','4 kN/m'],w:'4 kN/m² × 3 m = 12 kN/m.'}},
+ {k:'truss',t:'What is a truss?',c:6,les:15,d:'A frame of straight members joined into triangles, so that each member is only pushed or pulled along its length.',fx:['a triangle of pinned bars cannot fold','chords: the long top and bottom members','web: the diagonals and posts between them','node: a point where members meet'],sc:[NEWSC.trusswhat,scn(15,1)],q:{q:'Why is a truss built from triangles?',o:['A triangle of pinned bars cannot change shape','Triangles use the most steel','Triangles are the easiest shape to weld','A triangle has the fewest joints'],w:'A square of pinned bars folds. A triangle cannot, unless one of its members changes length.'}},
+ {k:'truss-action',t:'How a truss works',c:6,les:15,d:'The load zigzags to the supports through the diagonals, while the top chord is squeezed and the bottom chord is stretched.',fx:['top chord: compression','bottom chord: tension','diagonals and posts carry the shear','chord force = M / depth','12 m span, 3 m deep, 60 kN: 180 / 3 = 60 kN'],sc:[NEWSC.trussflow,scn(15,3)],q:{q:'In a simply supported truss under downward load, the bottom chord is in…',o:['Tension','Compression','Bending only','No force'],w:'Like the bottom flange of a beam, the bottom chord is stretched.'}},
+ {k:'truss-depth',t:'Truss depth',y:'d',c:6,les:15,d:'The deeper the truss, the smaller the force in its chords for the same load.',fx:['chord force = M / d','double the depth: half the force','M = 480 kNm: 1 m → 480 kN, 4 m → 120 kN','depth ≈ span / 10 to span / 15'],sc:[NEWSC.trussdepth],q:{q:'The moment at midspan is 600 kNm. What is the chord force in a truss 3 m deep?',o:['200 kN','1800 kN','600 kN','100 kN'],w:'Chord force = M / depth = 600 / 3 = 200 kN.'}},
+ {k:'truss-types',t:'Pratt, Howe and Warren trusses',c:6,les:15,d:'The common truss patterns, named by the way their diagonals run.',fx:['Pratt: diagonals in tension, posts in compression','Howe: diagonals in compression, posts in tension','Warren: no posts, diagonals alternate','the chords do the same job in all three'],sc:[NEWSC.trusstypes],q:{q:'In a Pratt truss under gravity load, the diagonals are in…',o:['Tension','Compression','Bending','Torsion'],w:'Pratt diagonals slope down towards midspan and are pulled. The shorter posts take the compression.'}},
+ {k:'method-of-joints',t:'Method of joints',c:6,les:15,d:'Finding the force in each truss member by balancing the forces at one node at a time.',fx:['at every node: ΣV = 0 and ΣH = 0','start where only two forces are unknown','slope 3 : 4 : 5, reaction 30: rafter 50 kN, tie 40 kN'],sc:[scn(15,2)],q:{q:'A rafter slopes at 3 vertical to 4 horizontal (length 5). The support reaction is 60 kN. What is the rafter force?',o:['100 kN','80 kN','60 kN','36 kN'],w:'Vertical balance: F × 3/5 = 60, so F = 100 kN.'}},
+ {k:'zero-force',t:'Zero-force members',c:6,les:15,d:'Truss members that carry no force under a particular load. They can be spotted without calculation.',fx:['rule 1: two members at an angle, no load: both zero','rule 2: three members, two in a line, no load: the third is zero','they still brace the chords','they work when the load moves'],sc:[NEWSC.zeroforce],q:{q:'Three members meet at a node with no load on it. Two of them lie in one straight line. What is the force in the third?',o:['Zero','Equal to the other two','Half of the load','It cannot be found'],w:'Nothing at the node can balance a force across the straight pair, so the third member carries nothing.'}},
+ {k:'cable',t:'What is a cable?',c:6,d:'A flexible member that can only pull. It hangs in the shape of the load it carries.',fx:['tension only: it cannot push or bend','one load: a V','even load along the span: a parabola','all of the steel works in tension'],sc:[NEWSC.cable],q:{q:'What happens when you push on a cable?',o:['It goes slack and carries nothing','It carries the push as compression','It bends like a beam','It gets stiffer'],w:'A cable has no stiffness in compression or bending. It works in tension only.'}},
+ {k:'cable-sag',t:'Cable sag and tension',y:'H',c:6,d:'The flatter a cable hangs, the harder it pulls on its supports.',fx:['H = w L² / (8 × sag)','10 kN/m, 40 m span, sag 4 m: 500 kN','half the sag: double the pull','typical sag ≈ span / 10'],sc:[NEWSC.cablesag],q:{q:'A cable carries 5 kN/m over a 20 m span with a sag of 2 m. What is its horizontal pull?',o:['125 kN','250 kN','50 kN','500 kN'],w:'H = w L² / (8 × sag) = 5 × 400 / 16 = 125 kN.'}},
+ {k:'cable-stay',t:'Cable supports: stays and hangers',c:6,d:'A cable used as a support. A sloping stay or a vertical hanger holds up a beam or a bridge deck from above.',fx:['stay pull T = load / sin θ','50 kN at 30°: T = 100 kN','sideways part = T × cos θ, squeezes the beam','suspension bridge: deck on hangers from a main cable','cable-stayed bridge: stays run straight to the tower'],sc:[NEWSC.stay,NEWSC.bridges],q:{q:'A stay at 30° to the beam must lift 40 kN. What is the pull in the stay?',o:['80 kN','40 kN','20 kN','46 kN'],w:'T = load / sin 30° = 40 / 0.5 = 80 kN.'}},
+ {k:'tension-bracing',t:'Tension-only bracing',c:6,les:16,d:'Crossed rods or cables that brace a frame. Only the one being stretched works. The other goes slack.',fx:['a slender rod cannot push','wind one way: one rod works','wind the other way: they swap','so it is always a crossing pair'],sc:[NEWSC.xbrace],q:{q:'Why are slender bracing rods fitted as a crossing pair?',o:['Only the stretched rod works, and wind can blow either way','One rod is a spare in case the other breaks','Two rods share every load equally','It is only for appearance'],w:'A slender rod goes slack in compression, so each wind direction needs its own rod in tension.'}},
+ {k:'arch',t:'Arch',c:6,d:'A curved member that carries load in compression and pushes outwards on its supports.',fx:['a hanging cable turned upside down','pure compression under even load','thrust H = w L² / (8 × rise)','tied arch: a tie carries the thrust'],sc:[NEWSC.arch],q:{q:'What does an arch do to its supports under vertical load?',o:['Pushes them outwards','Pulls them inwards','Only presses straight down','Lifts them up'],w:'An arch thrusts outwards. The supports, or a tie between them, must resist that push.'}}
 ];
 const cDur=c=>c.sc.reduce((s,x)=>s+durOf(x),0);
 function concepts(){let cat=-1;const nw=CONCEPTS.filter(c=>ST.c[c.k]).length;
@@ -1636,10 +1799,12 @@ route();
 
 
 <!-- news --><script>const LPA_NEWS=[
+ {d:"24 Dec 2026", t:"New in Concepts: trusses, cables and arches. 11 clips on what a truss is, how it carries load, truss types, cable sag, cable supports, bracing rods and arches. Small corrections to lessons."},
  {d:"19 Dec 2026", t:"New: Concept library. 43 structural ideas (elasticity, section modulus, moment capacity and more), each as a short animated clip. Narration now uses an Indian English voice."},
  {d:"19 Dec 2026", t:"Made for phone and desktop: bottom tabs, full-screen lessons, bigger drawing labels, Install button, keyboard keys. Lessons and glossary proof-read and corrected."},
  {d:"10 Dec 2026", t:"Faster updates: only changed files download now. Copyright notice added."}
 ];</script><!-- /news -->
+
 
 
 
