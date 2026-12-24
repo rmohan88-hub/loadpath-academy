@@ -27,6 +27,7 @@
 
 
 
+
 <style>
 /* layout idea: drawing-office sheet. Pale paper, ink-blue line work, orange loads, teal shear, crimson moment. */
 :root{
@@ -1443,7 +1444,7 @@ function terms(){let cat=-1;
 /* ---------- concepts ---------- */
 /* Concept library: one short clip per structural idea. A clip is 1-2 scenes: either a lesson scene (scn(lesson,scene)) or a new one written here. */
 ST.c=ST.c||{};ST.cq=ST.cq||{};
-const CCATS=['Material','Cross-section','Forces in a member','Strength','Stiffness and stability','Loads and design rules','Trusses, cables and arches','Connections'];
+const CCATS=['Material','Cross-section','Forces in a member','Strength','Stiffness and stability','Loads and design rules','Trusses, cables and arches','Connections','Structure types'];
 const scn=(l,s)=>LESSONS[l-1].sc[s-1];
 const NEWSC={
  elastic:{t:'Elastic: it springs back',cap:'Elasticity means a material returns to its original shape when the load comes off. Pull a steel bar gently and it stretches a little. Let go, and it springs straight back, like a spring. Pull it past its yield point, and part of the stretch stays for good. That part is plastic, not elastic.',
@@ -1851,7 +1852,102 @@ const NEWSC={
    g.al(seg(p,.5,.58),()=>g.text('load on a node: no bending',680,272,{s:16,b:1,c:C.good}));
    g.al(seg(p,.6,.66),()=>{mt(330,1);g.arrow(680,286,680,322+14*bd);});
    g.al(seg(p,.78,.86),()=>g.text('load between nodes: that chord bends',680,452,{s:16,b:1,c:C.bad}));
-   g.al(seg(p,.92,1),()=>g.text('Ideal truss: push or pull only. Real joints add a small secondary moment.',480,514,{s:17,b:1}));}}
+   g.al(seg(p,.92,1),()=>g.text('Ideal truss: push or pull only. Real joints add a small secondary moment.',480,514,{s:17,b:1}));}},
+ contbeam:{t:'Continuous beam',cap:'Put two beams end to end over three supports, and each one works alone. Each 6 metre span, with 10 kN per metre, has 45 kNm at its middle. Now use one long beam that runs straight over the middle support. That is a continuous beam. Over the support, the beam bends the other way, humping upwards. This is called hogging, and here it reaches 45 kNm. But the moment inside each span drops to 25, and the beam sags less than half as much. The price is at the middle support. It now carries 75 kN instead of 60, and the top of the beam is in tension there.',
+  draw(g,p){const X=[160,480,800],k=.9,s1=16*seg(p,.08,.2),s2=6.6/.26*seg(p,.46,.58),M=t=>{const x=6*t;return k*(22.5*x-5*x*x);},
+    bm=(y,f)=>{[0,1].forEach(j=>{const pts=[];for(let i=0;i<=30;i++){const t=i/30;pts.push([X[j]+320*t,y+f(j?1-t:t)]);}g.path(pts,C.steel,10);});g.udl(X[0],X[2],y-9,20,C.load);g.pin(X[0],y+8);g.roller(X[1],y+8);g.roller(X[2],y+8);};
+   g.al(seg(p,0,.06),()=>{g.text('Two separate beams',160,94,{a:'left',b:1,s:19});bm(140,t=>s1*Math.sin(Math.PI*t));g.line(480,129,480,151,C.paper,4);});
+   g.al(seg(p,.02,.08),()=>g.text('10 kN/m, two 6 m spans',800,94,{a:'right',s:15,c:C.muted}));
+   g.al(seg(p,.2,.26),()=>[0,1].forEach(j=>g.plot(t=>k*180*t*(1-t),X[j],X[j+1],240,C.moment,seg(p,.2,.3))));
+   g.al(seg(p,.3,.36),()=>{[320,640].forEach(x=>g.text('45 kNm',x,188,{m:1,b:1,s:16,c:C.moment}));g.text('middle support: 60 kN',480,260,{m:1,b:1,s:15,c:C.good});});
+   g.al(seg(p,.4,.46),()=>{g.text('One continuous beam',160,296,{a:'left',b:1,s:19});bm(340,t=>s2*t*(1-3*t*t+2*t*t*t));});
+   g.al(seg(p,.58,.64),()=>{g.plot(M,X[0],X[1],428,C.moment,seg(p,.58,.7));g.plot(t=>M(1-t),X[1],X[2],428,C.moment,seg(p,.58,.7));});
+   g.al(seg(p,.7,.78),()=>{[280,680].forEach(x=>g.text('25',x,396,{m:1,b:1,s:16,c:C.moment}));g.text('45 kNm hogging',480,486,{m:1,b:1,s:16,c:C.moment});});
+   g.al(seg(p,.8,.86),()=>g.text('support: 75 kN',506,372,{a:'left',m:1,b:1,s:15,c:C.good}));
+   g.al(seg(p,.9,1),()=>g.text('Smaller span moment and less sag, but hogging over the support.',480,516,{s:17,b:1}));}},
+ cantback:{t:'Cantilever and back-span',cap:'A cantilever sticks out past its last support, like a diving board. It cannot stand alone. Something behind must hold it down, and that is the back-span. Put 30 kN on the tip of a 2 metre cantilever, with a 4 metre back-span. The beam tries to see-saw over the front support. The moment there is 30 times 2, which is 60 kNm, with the top of the beam in tension. To balance it, the far end must be held down with 15 kN. And the front support carries 45 kN, more than the load itself. A short back-span means a big hold-down force and a springy tip. A common rule of thumb is to make the back-span at least twice the cantilever.',
+  draw(g,p){const A=30*seg(p,.18,.34),xa=110,xb=470,xt=650,y=220,td=1.5*A,pts=[];
+   for(let i=0;i<=30;i++){const t=i/30;pts.push([xa+360*t,y-A*t*(1-t*t)]);}
+   for(let i=1;i<=20;i++){const s=i/20;pts.push([xb+180*s,y+A*s+A/2*s*s*(3-s)/2]);}
+   g.path(pts,C.steel,10);g.pin(xa,y+8);g.roller(xb,y+8);
+   g.al(seg(p,.02,.08),()=>{g.text('back-span 4 m',290,184,{s:15,c:C.muted});g.text('cantilever 2 m',560,184,{s:15,c:C.muted});});
+   g.al(seg(p,.1,.18),()=>{g.arrow(xt,118+td,xt,y-8+td);g.text('30 kN',xt-12,112+td,{a:'right',m:1,b:1,s:17,c:C.load});});
+   g.al(seg(p,.36,.42),()=>{g.plot(t=>-54*t,xa,xb,390,C.moment,seg(p,.36,.46));g.plot(t=>-54*(1-t),xb,xt,390,C.moment,seg(p,.44,.5));});
+   g.al(seg(p,.46,.52),()=>g.text('60 kNm, top in tension',470,462,{m:1,b:1,s:16,c:C.moment}));
+   g.al(seg(p,.54,.62),()=>{g.arrow(xa,268,xa,318,C.bad,3.5);g.text('hold-down 15 kN',xa,336,{m:1,b:1,s:15,c:C.bad});});
+   g.al(seg(p,.64,.72),()=>{g.arrow(xb,318,xb,268,C.good,3.5);g.text('45 kN',xb,336,{m:1,b:1,s:15,c:C.good});});
+   lines(g,seg(p,.36,.78),['moment at support:','30 × 2 = 60 kNm','hold-down: 60 / 4','= 15 kN','front support:','30 + 15 = 45 kN'],700,150,30,{s:16,b:[0,1,0,1,0,1]});
+   g.al(seg(p,.9,1),()=>g.text('Rule of thumb: back-span at least twice the cantilever.',480,512,{s:18,b:1}));}},
+ portal:{t:'Portal frame',cap:'A portal frame is the skeleton of most sheds, warehouses and factories. Two columns and two sloping rafters are joined with rigid joints at the eaves and at the ridge. Because the joints are rigid, the rafter cannot simply sag. It has to bend the columns as well, so the whole frame shares the work. The biggest moment is at the eaves. That is why the rafter is deepened there with a haunch. The feet of the frame also try to spread, so each base pushes outwards on its foundation. And the same rigid joints resist the wind, with no bracing across the building. Spans of 25 to 40 metres are everyday work for a portal frame.',
+  draw(g,p){const xl=240,xr=720,yb=420,ye=240,ya=190,yr=x=>ye-(ye-ya)*(1-Math.abs(x-480)/240),d=seg(p,.24,.38),m=seg(p,.42,.56),M=t=>2880*t*(1-t)-411-230*Math.min(t,1-t);
+   if(m>0){const top=[];for(let i=0;i<=40;i++){const t=i/40,x=xl+480*t;top.push([x,yr(x)+.112*M(t)]);}const pl=[[xl,yb],[xl-46,ye]].concat(top,[[xr+46,ye],[xr,yb]]);
+     g.al(.3*m,()=>g.poly(pl.concat([[xr,ye],[480,ya],[xl,ye]]),C.moment,C.moment,1));g.al(m,()=>g.path(pl,C.moment,2.5));}
+   g.line(xl,yb,xl,ye,C.steel,10);g.line(xr,yb,xr,ye,C.steel,10);g.path([[xl,ye],[480,ya],[xr,ye]],C.steel,10);
+   g.poly([[xl+5,ye+4],[xl+80,yr(xl+80)+5],[xl+5,ye+36]],C.steel,C.steel,1);g.poly([[xr-5,ye+4],[xr-80,yr(xr-80)+5],[xr-5,ye+36]],C.steel,C.steel,1);
+   [[xl,ye],[xr,ye],[480,ya]].forEach(q=>g.rect(q[0]-8,q[1]-8,16,16,C.accent,C.ink,1.5));g.pin(xl,yb);g.pin(xr,yb);
+   g.al(seg(p,.04,.14),()=>{g.text('column',xl+18,404,{a:'left',s:15,c:C.muted});g.text('rafter',600,252,{s:15,c:C.muted});g.line(xl+62,286,xl+34,264,C.muted,1.2);g.text('haunch',xl+66,294,{a:'left',s:15,c:C.muted});g.text('ridge',480,140,{s:15,c:C.muted});g.text('eaves',778,228,{a:'left',s:15,c:C.muted});});
+   g.al(seg(p,.16,.24)*(1-.6*m),()=>{for(let x=256;x<=704;x+=32)g.arrow(x,yr(x)-36,x,yr(x)-9,C.load,1.5);});
+   if(d>0){const e=14*d,dn=18*d,P=[];for(let i=0;i<=12;i++){const t=i/12;P.push([xl-e*(1.5*t-.5*t*t*t),yb-(yb-ye)*t]);}
+     for(let i=1;i<=12;i++){const t=i/12;P.push([xl-e+(240+e)*t,ye-(ye-ya-dn)*t+7*d*Math.sin(Math.PI*t)]);}
+     const Q=P.slice(0,-1).reverse().map(q=>[960-q[0],q[1]]);
+     g.al(d*(1-seg(p,.4,.46)),()=>{g.path(P.concat(Q),C.accent,2.5,[7,5]);g.text('the rafter sags, the eaves spread',480,330,{s:16,b:1,c:C.accent});});}
+   g.al(seg(p,.5,.58),()=>{g.text('biggest moment',204,160,{a:'right',s:15,b:1,c:C.moment});g.text('at the eaves',204,182,{a:'right',s:15,b:1,c:C.moment});g.text('the whole frame shares the bending',480,330,{s:16,b:1});});
+   g.al(seg(p,.62,.7),()=>{g.arrow(xl-14,yb,xl-74,yb,C.accent,3.5);g.arrow(xr+14,yb,xr+74,yb,C.accent,3.5);g.text('thrust',xl-80,yb,{a:'right',b:1,s:16,c:C.accent});g.text('thrust',xr+80,yb,{a:'left',b:1,s:16,c:C.accent});});
+   g.al(seg(p,.76,.84),()=>{g.arrow(96,290,176,290,C.load,3.5);g.text('wind',136,270,{b:1,s:16,c:C.load});g.text('the same rigid joints resist the wind',480,372,{s:16,b:1});});
+   g.al(seg(p,.9,1),()=>g.text('Rigid joints make the columns and rafters work as one frame.',480,512,{s:18,b:1}));}},
+ vierendeel:{t:'Vierendeel girder',cap:'A Vierendeel girder looks like a truss with the diagonals taken out. It is a ladder laid on its side: two chords, joined by upright posts, with clear rectangular openings. Without diagonals, there are no triangles. So what stops each panel from folding flat? The joints. They are made rigid, and the chords and posts carry the shear by bending. In this girder, the shear in the end panel is 30 kN. Each chord takes half, and that bends it with about 22.5 kNm at each end of the panel. In a truss, a diagonal would carry the same shear with a simple pull of 42 kN, and no bending at all. So a Vierendeel is heavier than a truss. It is chosen when the openings must stay clear, for windows, doors, or services.',
+  draw(g,p){const D=12*seg(p,.2,.36),dl=[0,1,2,1,0],X=i=>220+130*i,ex=110,ey=376,ew=200,eh=80,dr=18,
+    ch=y=>{const pts=[];for(let i=0;i<4;i++)for(let k=0;k<=12;k++){const t=k/12;pts.push([X(i)+130*t,y+D*(dl[i]+(dl[i+1]-dl[i])*t*t*(3-2*t))]);}g.path(pts,C.steel,9);},
+    S=y0=>{const pts=[];for(let k=0;k<=20;k++){const t=k/20;pts.push([ex+ew*t,y0+dr*t*t*(3-2*t)]);}return pts;};
+   ch(150);ch(280);for(let i=0;i<=4;i++){g.line(X(i),150+D*dl[i],X(i),280+D*dl[i],C.steel,9);[150,280].forEach(y=>g.rect(X(i)-7,y+D*dl[i]-7,14,14,C.accent,C.ink,1.2));}
+   g.pin(220,287);g.roller(740,287);
+   g.al(seg(p,.04,.12),()=>{g.text('no diagonals',415,215,{s:14,c:C.muted});g.line(766,146,750,150,C.muted,1.2);g.text('rigid joints',772,142,{a:'left',s:15,b:1,c:C.accent});});
+   g.al(seg(p,.12,.2),()=>{g.arrow(480,90+2*D,480,140+2*D);g.text('60 kN',498,100+2*D,{a:'left',m:1,b:1,s:17,c:C.load});g.text('30 kN',176,300,{a:'right',m:1,b:1,s:15,c:C.good});g.text('30 kN',784,300,{a:'left',m:1,b:1,s:15,c:C.good});});
+   g.al(seg(p,.4,.48),()=>{g.text('one panel: the chords bend',210,346,{s:15,b:1});g.path(S(ey),C.steel,8);g.path(S(ey+eh),C.steel,8);g.line(ex,ey,ex,ey+eh,C.steel,8);g.line(ex+ew,ey+dr,ex+ew,ey+eh+dr,C.steel,8);
+     [[ex,ey],[ex,ey+eh],[ex+ew,ey+dr],[ex+ew,ey+eh+dr]].forEach(q=>g.rect(q[0]-6,q[1]-6,12,12,C.accent,C.ink,1.2));});
+   g.al(seg(p,.5,.58),()=>[[ex+36,ey+1],[ex+ew-36,ey+dr-1],[ex+36,ey+eh+1],[ex+ew-36,ey+eh+dr-1]].forEach(q=>carc(g,q[0],q[1],15,-2.6,-.5,C.moment,2.5)));
+   lines(g,seg(p,.44,.86),['panel shear: 30 kN','each chord: 15 kN','15 × 1.5 m = 22.5 kNm','in a truss: a diagonal,','42 kN pull, no bending'],520,356,28,{s:16,b:[0,0,1,0,0]});
+   g.al(seg(p,.9,1),()=>g.text('No diagonals: shear is carried by bending. Heavier, but open.',480,512,{s:17,b:1}));}},
+ composite:{t:'Composite beam: steel and concrete as one',cap:'A steel beam under a concrete floor can work in two ways. If the slab just rests on the beam, the two slide past each other, and the steel does all the work. Now weld shear studs to the top flange, and cast the concrete around them. The studs stop the sliding, and the slab and the beam bend as one deep section. The concrete carries the compression, which it does well. The steel carries the tension, which it does well. For this beam, the steel alone resists about 370 kNm. Working with the slab, it resists about 730. Nearly double, and much stiffer, for the price of some studs.',
+  draw(g,p){const aL=seg(p,.08,.2),aR=seg(p,.38,.5),el=(x0,sg,sl,stud)=>{const x1=x0+350,cx=x0+175,k=sl/175;
+     g.udl(x0,x1,158,18,C.load);g.pin(x0,202);g.roller(x1,202);g.path(sag(x0+sl,x1-sl,190,sg),C.steel,20);g.path(sag(x0-sl,x1+sl,173,sg),C.muted,14);
+     for(let i=-3;i<=3;i++){const xs=cx+i*50*(1+k),xb=cx+i*50*(1-k),ys=sg*Math.sin(Math.PI*(xs-x0)/350),yb=sg*Math.sin(Math.PI*(xb-x0)/350);
+       if(stud){g.line(xb,181+yb,xb,170+yb,C.ink,3);g.line(xb-4,170+yb,xb+4,170+yb,C.ink,3);}else{g.line(xs,167+ys,xs,179+ys,C.ink,2);g.line(xb,181+yb,xb,193+yb,C.ink,2);}}};
+   g.al(seg(p,0,.06),()=>{g.text('Slab resting on the beam',255,104,{b:1,s:19});el(80,20*aL,8*aL,0);});
+   g.al(seg(p,.2,.26),()=>g.text('the slab slides: the steel works alone',255,258,{s:15,b:1,c:C.bad}));
+   g.al(seg(p,.3,.36),()=>{g.text('Slab fixed with shear studs',705,104,{b:1,s:19});el(530,9*aR,0,1);});
+   g.al(seg(p,.5,.56),()=>g.text('no slip: they bend as one',705,258,{s:15,b:1,c:C.good}));
+   g.al(seg(p,.58,.64),()=>{g.rect(380,300,200,26,C.line,C.ink,1.5);g.isec(480,386,120,64,9,6,C.steel);[466,494].forEach(x=>{g.line(x,326,x,310,C.ink,3);g.line(x-4,310,x+4,310,C.ink,3);});g.text('slab',372,313,{a:'right',s:15,c:C.muted});g.text('steel beam',440,386,{a:'right',s:15,c:C.muted});g.line(640,294,640,452,C.muted,1.2);});
+   g.al(seg(p,.64,.7),()=>{g.rect(640,300,58,13,C.shear);g.text('C = 2450 kN',706,307,{a:'left',m:1,b:1,s:15,c:C.shear});g.text('concrete takes the push',60,330,{a:'left',s:16,b:1,c:C.shear});});
+   g.al(seg(p,.7,.76),()=>{g.rect(592,326,48,120,C.moment);g.text('T = 2450 kN',650,400,{a:'left',m:1,b:1,s:15,c:C.moment});g.text('steel takes the pull',60,400,{a:'left',s:16,b:1,c:C.moment});});
+   g.al(seg(p,.76,.82),()=>g.text('lever arm 0.3 m',650,350,{a:'left',m:1,s:15,c:C.muted}));
+   g.al(seg(p,.82,.9),()=>g.text('composite: 2450 × 0.3 m = 730 kNm     steel alone: 370 kNm',480,480,{m:1,b:1,s:16}));
+   g.al(seg(p,.92,1),()=>g.text('Studs make slab and beam act as one: nearly double the strength.',480,514,{s:17,b:1}));}},
+ plategirder:{t:'Plate girder',cap:'Rolled beams stop at about one metre deep. When the span or the load needs more, the beam is built up from flat plates, welded together. That is a plate girder. Two thick flange plates carry the bending, as a push at the top and a pull at the bottom. A thin, deep web plate keeps them apart and carries the shear. Depth is the cheap way to gain strength. For 4000 kNm, flanges 1.6 metres apart carry 2500 kN each. But a thin web is like a sheet of paper on edge. In shear, it wants to buckle into diagonal waves. So stiffeners are welded on, to divide the web into small stiff panels, and to carry the load at the supports.',
+  draw(g,p){const a=seg(p,0,.08),b=seg(p,.03,.11),w=seg(p,.06,.14),bk=seg(p,.42,.52)*(1-seg(p,.62,.7)),st=seg(p,.62,.72);
+   g.al(a,()=>g.rect(70,130-30*(1-a),160,18,C.steel,C.ink,1.5));g.al(w,()=>g.rect(144-30*(1-w),148,12,234,C.panel,C.ink,1.5));g.al(b,()=>g.rect(70,382+30*(1-b),160,18,C.steel,C.ink,1.5));
+   g.al(seg(p,.12,.18),()=>{[[144,148,-1,1],[156,148,1,1],[144,382,-1,-1],[156,382,1,-1]].forEach(q=>g.poly([[q[0],q[1]],[q[0]+8*q[2],q[1]],[q[0],q[1]+8*q[3]]],C.ink,C.ink,1));g.text('welds',172,172,{a:'left',s:14,c:C.muted});});
+   g.al(seg(p,.08,.16),()=>{g.text('flange 400 × 20',150,112,{m:1,s:15});g.text('web',168,254,{a:'left',s:15});g.text('1600 × 12',168,278,{a:'left',m:1,s:15});});
+   g.al(seg(p,.16,.24),()=>{elev(g,310,860,130,270);g.pin(330,400);g.roller(840,400);g.line(878,137,878,393,C.muted,1.2);g.line(872,137,884,137,C.muted,1.2);g.line(872,393,884,393,C.muted,1.2);g.text('1.6 m',916,265,{m:1,s:15,c:C.muted});});
+   if(bk>0)g.al(bk,()=>{[0,1].forEach(sd=>[0,1,2].forEach(i=>{const pts=[];for(let k=0;k<=24;k++){const t=k/24,x=322+i*42+100*t+5*Math.sin(t*Math.PI*5);pts.push([sd?1170-x:x,152+226*t]);}g.path(pts,C.bad,2.5);}));g.text('a thin web',585,254,{s:16,b:1,c:C.bad});g.text('buckles in shear',585,280,{s:16,b:1,c:C.bad});});
+   g.al(st,()=>{for(let i=0;i<=6;i++){const x=310+i*550/6,e=i%6===0;g.rect(x-(e?5:3),144,e?10:6,242,e?C.accent:C.muted,C.ink,1);}});
+   g.al(seg(p,.26,.34),()=>{g.arrow(400,116,500,116,C.shear,3.5);g.arrow(770,116,670,116,C.shear,3.5);g.text('push 2500 kN',585,116,{m:1,b:1,s:15,c:C.shear});g.arrow(500,416,400,416,C.moment,3.5);g.arrow(670,416,770,416,C.moment,3.5);g.text('pull 2500 kN',585,416,{m:1,b:1,s:15,c:C.moment});});
+   g.al(seg(p,.32,.4),()=>g.text('flange force = M / d = 4000 / 1.6 = 2500 kN',585,452,{m:1,b:1,s:16}));
+   g.al(seg(p,.74,.82),()=>g.text('stiffeners divide the web into small, stiff panels',585,482,{s:16,b:1}));
+   g.al(seg(p,.9,1),()=>g.text('Thick flanges for bending. A thin, stiffened web for shear.',480,514,{s:17,b:1}));}},
+ spaceframe:{t:'Space frame',cap:'A truss spans in one direction. A space frame is a truss that spans in two directions at once. It has a grid of members on top, another grid below, and diagonals that tie the two layers together into pyramids. Every member is a light, straight bar, pushed or pulled along its length, just as in a truss. A load on one node spreads out through the grid, both ways, to the supports on every side. On a square roof, each direction carries about half the load. So the bars stay small, even when the roof is huge. That is why space frames cover sports halls, airports and exhibition centres, with no columns inside.',
+  draw(g,p){const P=(x,y,z)=>[480+(x-y)*46,326+(x+y)*22-z*70],L=(a,b,c,w)=>g.line(a[0],a[1],b[0],b[1],c,w),T=(i,j)=>P(i-2,j-2,1),B=(i,j)=>P(i-1.5,j-1.5,0),a1=seg(p,0,.1),a2=seg(p,.1,.2),a3=seg(p,.2,.3),f=seg(p,.42,.6),c0=T(2,2);
+   g.al(a1,()=>{for(let i=0;i<4;i++)for(let j=0;j<4;j++){if(i<3)L(B(i,j),B(i+1,j),C.ink,3);if(j<3)L(B(i,j),B(i,j+1),C.ink,3);if(i%3===0||j%3===0){const q=B(i,j);g.poly([[q[0],q[1]+3],[q[0]-7,q[1]+15],[q[0]+7,q[1]+15]],C.muted,C.ink,1);}}g.text('bottom grid',640,352,{a:'left',s:15,c:C.muted});});
+   if(f>0)[1,2].forEach(k=>{L(B(1.5-1.5*f,k),B(1.5+1.5*f,k),C.moment,5);L(B(k,1.5-1.5*f),B(k,1.5+1.5*f),C.moment,5);});
+   g.al(a2,()=>{for(let i=0;i<4;i++)for(let j=0;j<4;j++)[[0,0],[1,0],[0,1],[1,1]].forEach(d=>L(B(i,j),T(i+d[0],j+d[1]),C.muted,1.5));g.text('diagonals',690,298,{a:'left',s:15,c:C.muted});});
+   g.al(a3,()=>{for(let i=0;i<5;i++)for(let j=0;j<5;j++){if(i<4)L(T(i,j),T(i+1,j),C.ink,3.5);if(j<4)L(T(i,j),T(i,j+1),C.ink,3.5);}g.text('top grid',684,244,{a:'left',s:15,c:C.muted});});
+   if(f>0)[[1,0],[-1,0],[0,1],[0,-1]].forEach(d=>L(c0,T(2+2*d[0]*f,2+2*d[1]*f),C.shear,6));
+   g.al(a3,()=>{for(let i=0;i<5;i++)for(let j=0;j<5;j++){const q=T(i,j);g.circ(q[0],q[1],3.5,C.panel,C.ink,1.2);}});
+   g.al(seg(p,.34,.42),()=>{g.arrow(c0[0],c0[1]-150,c0[0],c0[1]-8);g.text('load',c0[0]+16,c0[1]-140,{a:'left',b:1,s:17,c:C.load});});
+   g.al(seg(p,.5,.6),()=>{g.text('top bars: push',60,200,{a:'left',s:16,b:1,c:C.shear});g.text('bottom bars: pull',60,230,{a:'left',s:16,b:1,c:C.moment});});
+   g.al(seg(p,.64,.72),()=>g.text('the load spreads two ways, to every side',480,442,{s:17,b:1}));
+   g.al(seg(p,.76,.84),()=>g.text('square roof: about half the load each way',480,472,{s:16}));
+   g.al(seg(p,.9,1),()=>g.text('A truss in two directions: light bars, big column-free roofs.',480,512,{s:17,b:1}));}}
 };
 const CONCEPTS=[
  {k:'stress',t:'Stress',y:'σ',c:0,les:4,d:'How hard the material itself is working: the force divided by the area that carries it.',fx:['σ = F / A','unit: N/mm² (same as MPa)','100 kN on a 20 mm bar: 318 N/mm²'],sc:[scn(4,1)],q:{q:'A 50 kN pull acts on a bar with an area of 500 mm². What is the stress?',o:['100 N/mm²','10 N/mm²','25 000 N/mm²','0.01 N/mm²'],w:'50 000 N / 500 mm² = 100 N/mm².'}},
@@ -1921,7 +2017,14 @@ const CONCEPTS=[
  {k:'weld-throat',t:'Weld throat',y:'a',c:7,les:14,d:'The shortest distance through a fillet weld. Weld strength is checked on the throat, not the leg.',fx:['a = 0.7 × leg','6 mm leg: 4.2 mm throat','6 mm fillet, S355: 1.06 kN per mm'],sc:[scn(14,2),scn(14,3)],q:{q:'What is the throat of an 8 mm fillet weld?',o:['About 5.6 mm','8 mm','About 11 mm','4 mm'],w:'0.7 × 8 = 5.6 mm.'}},
  {k:'full-strength-weld',t:'Full-strength weld',c:7,les:14,d:'A weld sized so that the plate yields before the weld can break. Standard for plates in tension and for simple joints.',fx:['fillets on both sides of the plate','throat ≈ 0.5 × plate (S275), 0.6 × plate (S355)','10 mm S275 plate: 8 mm leg each side (throat 5.6)','no weld calculation: the plate governs'],sc:[scn(14,4)],q:{q:'A 10 mm S355 plate needs full-strength fillet welds on both sides. Roughly what throat is needed on each side?',o:['6 mm','3 mm','10 mm','1 mm'],w:'About 0.6 × the plate thickness for S355: 0.6 × 10 = 6 mm of throat, a leg of about 9 mm.'}},
  {k:'splice',t:'Splices',c:7,les:13,d:'A joint that connects two lengths of the same member end to end.',fx:['flange plates carry the moment: F = M / lever arm','web plates carry the shear','180 kNm / 0.45 m = 400 kN → 6 × M20 each side','column splice: ends in contact pass the load in bearing','placed where the moment is small'],sc:[NEWSC.splice],q:{q:'In a bolted beam splice, which plates carry most of the bending moment?',o:['The flange cover plates','The web plates','The packing plates','None: the bolts carry it in tension'],w:'The moment is a push in one flange and a pull in the other, so the flange plates carry it.'}},
- {k:'base-plate',t:'Base plate',c:7,d:'The plate under a column. It spreads the column load until the pressure is low enough for the concrete.',fx:['area = column load / concrete bearing strength','C30 concrete: about 17 N/mm²','1200 kN / 17 = 70 600 mm² → 300 × 300 plate','thickness is set by bending of the projection','holding-down bolts locate it and resist uplift'],sc:[NEWSC.baseplate],q:{q:'A column carries 850 kN and the concrete can take 17 N/mm². What plate area is needed?',o:['50 000 mm²','14 450 mm²','5 000 mm²','500 000 mm²'],w:'850 000 / 17 = 50 000 mm², for example a 225 × 225 plate.'}}
+ {k:'base-plate',t:'Base plate',c:7,d:'The plate under a column. It spreads the column load until the pressure is low enough for the concrete.',fx:['area = column load / concrete bearing strength','C30 concrete: about 17 N/mm²','1200 kN / 17 = 70 600 mm² → 300 × 300 plate','thickness is set by bending of the projection','holding-down bolts locate it and resist uplift'],sc:[NEWSC.baseplate],q:{q:'A column carries 850 kN and the concrete can take 17 N/mm². What plate area is needed?',o:['50 000 mm²','14 450 mm²','5 000 mm²','500 000 mm²'],w:'850 000 / 17 = 50 000 mm², for example a 225 × 225 plate.'}},
+ {k:'continuous-beam',t:'Continuous beam',c:8,les:3,d:'One beam running over three or more supports. It hogs over the inner supports, which lowers the moment and the sag inside each span.',fx:['two 6 m spans, 10 kN/m: hogging over the support = wL² / 8 = 45 kNm','span moment drops from 45 to 25 kNm (9wL² / 128)','sag drops to about 40 % of two separate beams','middle support: 1.25 wL = 75 kN, not 60','over the support the top flange is in tension'],sc:[NEWSC.contbeam],q:{q:'In a continuous beam under downward load, where is the top of the beam in tension?',o:['Over the inner supports','At the middle of each span','At the end supports','Nowhere'],w:'Over an inner support the beam hogs: it humps upwards, so the top stretches and the bottom is squeezed.'}},
+ {k:'cantilever-backspan',t:'Cantilever and back-span',c:8,les:3,d:'A cantilever sticks out past its last support. The back-span behind it holds it down and controls how much the tip moves.',fx:['moment at the support = P × a = 30 × 2 = 60 kNm, top in tension','hold-down at the far end = P × a / L = 60 / 4 = 15 kN','front support = load + hold-down = 45 kN','tip deflection = P a² (L + a) / 3EI: here 3 times a cantilever fixed in a wall','rule of thumb: back-span ≥ 2 × cantilever'],sc:[NEWSC.cantback],q:{q:'A 20 kN load sits on the tip of a 3 m cantilever with a 6 m back-span. What hold-down force is needed at the far end of the back-span?',o:['10 kN','20 kN','40 kN','60 kN'],w:'Moment at the support = 20 × 3 = 60 kNm. Hold-down = 60 / 6 = 10 kN.'}},
+ {k:'portal-frame',t:'Portal frame',c:8,les:16,d:'Columns and rafters joined by rigid joints, so the whole frame bends together. The standard frame for sheds, warehouses and factories.',fx:['rigid joints at eaves and ridge, bases usually pinned','biggest moment at the eaves: that is where the haunch goes','the bases push outwards: the foundation must take the thrust','flat-topped frame, 24 m × 6 m, 10 kN/m, one section throughout: eaves 411 kNm, midspan 309 (720 as a simple beam), thrust 69 kN','typical: span 25 to 40 m, roof pitch about 6°, haunch about span / 10 long'],sc:[NEWSC.portal,scn(16,4)],q:{q:'Where is the bending moment usually largest in a portal frame under roof load?',o:['At the eaves','At the column bases','At mid-height of the columns','At the quarter point of the rafter'],w:'The rigid eaves joint passes the rafter moment into the column, so the moment peaks there. That is why the haunch is at the eaves.'}},
+ {k:'vierendeel',t:'Vierendeel girder',c:8,les:15,d:'A girder with chords and posts but no diagonals. Its rigid joints carry the shear by bending the members, which leaves the openings clear.',fx:['no triangles: it stands up only because the joints are rigid','the panel shear is shared by the two chords','chord end moment ≈ (V / 2) × (panel / 2) = 15 × 1.5 = 22.5 kNm','a truss diagonal would carry the same 30 kN shear as 42 kN of pull','heavier than a truss: used where openings must stay clear'],sc:[NEWSC.vierendeel],q:{q:'How does a Vierendeel girder carry shear across a panel?',o:['By bending of the chords and posts','By tension in the diagonals','By compression in the diagonals','By friction at the joints'],w:'There are no diagonals. The rigid joints make the chords and posts bend, and that bending carries the shear.'}},
+ {k:'composite-beam',t:'Composite beam',c:8,les:6,d:'A steel beam and a concrete slab joined by shear studs, so that they bend together as one deep section.',fx:['shear studs stop the slab sliding on the beam','concrete takes the compression, steel takes the tension','406 × 178 × 54 UB in S355, 130 mm slab, 9 m span','steel alone ≈ 370 kNm; composite ≈ 2450 kN × 0.3 m = 730 kNm','2450 kN / 82 kN per 19 mm stud = 30 studs in each half span'],sc:[NEWSC.composite],q:{q:'What is the job of the shear studs in a composite beam?',o:['To stop the slab sliding along the beam','To hold the slab down against wind','To carry the weight of the wet concrete','To stop the beam rusting'],w:'Without studs the slab and the beam slip past each other and bend separately. The studs lock them, so they act as one section.'}},
+ {k:'plate-girder',t:'Plate girder',c:8,les:9,d:'A deep I-beam built up from flat plates welded together, used when rolled beams are not big enough.',fx:['rolled beams stop at about 1 m deep','flanges carry the moment: F = M / d = 4000 / 1.6 = 2500 kN','2500 kN / 345 N/mm² = 7250 mm² → 400 × 20 flange plate (fy is 345 above 16 mm)','thin web: check shear buckling when depth / thickness is over about 58 (S355)','bearing stiffeners at the supports, web stiffeners between','typical depth: span / 12 to span / 20'],sc:[NEWSC.plategirder],q:{q:'Why are stiffeners welded to the web of a plate girder?',o:['To stop the thin web buckling','To carry the bending moment','To make it easier to lift','To protect it from rain'],w:'The web is deep and thin, so it buckles in shear and under point loads. Stiffeners divide it into small stiff panels and carry the reactions.'}},
+ {k:'space-frame',t:'Space frame',c:8,les:15,d:'A three-dimensional truss: two grids of bars, one above the other, tied together by diagonals. It spans in two directions at once.',fx:['top grid + bottom grid + diagonals = a field of pyramids','bars carry push or pull only, as in a truss','the load spreads two ways, to supports on every side','square plan: about half the load each way','typical depth: about span / 15 to span / 20'],sc:[NEWSC.spaceframe],q:{q:'What is the main difference between a space frame and a plane truss?',o:['It spans in two directions at once','Its members carry bending','It has no diagonals','It can only be made of timber'],w:'A plane truss spans one way. A space frame is a truss in three dimensions, so it shares the load in two directions.'}}
 ];
 const cDur=c=>c.sc.reduce((s,x)=>s+durOf(x),0);
 function concepts(){let cat=-1;const nw=CONCEPTS.filter(c=>ST.c[c.k]).length;
@@ -1974,12 +2077,14 @@ route();
 
 
 <!-- news --><script>const LPA_NEWS=[
+ {d:"24 Dec 2026", t:"New in Concepts: Structure types (7 clips: continuous beam, cantilever and back-span, portal frame, Vierendeel girder, composite beam, plate girder, space frame)."},
  {d:"24 Dec 2026", t:"New in Concepts: Connections (15 clips: pinned and rigid joints, fin plate, end plate, bolt group, prying, preloaded bolts, block tearing, splice, base plate). Also new: how pin and roller supports work, and why truss members do not bend."},
  {d:"24 Dec 2026", t:"New in Concepts: trusses, cables and arches. 11 clips on what a truss is, how it carries load, truss types, cable sag, cable supports, bracing rods and arches. Small corrections to lessons."},
  {d:"19 Dec 2026", t:"New: Concept library. 43 structural ideas (elasticity, section modulus, moment capacity and more), each as a short animated clip. Narration now uses an Indian English voice."},
  {d:"19 Dec 2026", t:"Made for phone and desktop: bottom tabs, full-screen lessons, bigger drawing labels, Install button, keyboard keys. Lessons and glossary proof-read and corrected."},
  {d:"10 Dec 2026", t:"Faster updates: only changed files download now. Copyright notice added."}
 ];</script><!-- /news -->
+
 
 
 
